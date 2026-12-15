@@ -1,0 +1,2657 @@
+/*
+ * PlazaPanel 1.0 — Hybrid layout
+ * CWP-style dark left sidebar + Sentora-style dashboard.
+ * Loaded LAST in main.tpl.htm so it wins over the horizontal nav CSS.
+ * Preserves ISPConfig DOM/AJAX: #topnav-container and #sidebar are filled
+ * by ISPConfig JS by ID, #pageContent / #pageForm / ISPConfig.loadInitContent()
+ * are untouched. No core ISPConfig file is modified.
+ */
+
+:root {
+  --pp-hybrid-sidebar-w: 240px;
+  --pp-hybrid-sidebar-w-collapsed: 68px;
+  --pp-hybrid-navy: #0f172a;
+  --pp-hybrid-navy-2: #1e293b;
+  --pp-hybrid-navy-3: #2c4262;
+  --pp-hybrid-accent: #2563eb;
+  --pp-hybrid-text: #dbe5f2;
+  --pp-hybrid-muted: #94a3b8;
+  --pp-hybrid-bg: #f3f6fb;
+}
+
+/* ---------- Desktop layout (>=992px) ---------- */
+@media (min-width: 992px) {
+  body { background: var(--pp-hybrid-bg) !important; }
+
+  /* Fixed dark sidebar. It is a plain <aside> in main.tpl.htm holding
+     the two containers ISPConfig JS fills: #topnav-container + #sidebar. */
+  #pp-sidebar {
+    position: fixed !important;
+    left: 0; top: 0; bottom: 0;
+    width: var(--pp-hybrid-sidebar-w) !important;
+    z-index: 1030;
+    display: flex !important;
+    flex-direction: column !important;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+    color: var(--pp-hybrid-text);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+  }
+
+  .pp-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    flex-shrink: 0;
+  }
+  .pp-sidebar-brand #logo { margin: 0 !important; }
+  .pp-sidebar-brand #logo a { color: #fff !important; text-decoration: none; font-size: 18px; font-weight: 700; white-space: nowrap; }
+  .pp-sidebar-brand .pp-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: #cc151c; color: #fff; font-weight: 800; margin-right: 2px;
+  }
+  .pp-sidebar-brand .pp-word-panel { color: #93c5fd; }
+
+  /* Main module navigation: vertical, dark, CWP-style. */
+  #pp-sidebar #topnav-container {
+    position: static !important;
+    grid-column: auto !important; grid-row: auto !important;
+    width: auto !important; max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important; padding: 14px 12px 6px !important;
+    background: transparent !important;
+    border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    flex-shrink: 0;
+  }
+  #pp-sidebar #topnav-container #main-navigation {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    padding: 0 !important; margin: 0 !important;
+  }
+  #pp-sidebar #topnav-container #main-navigation > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 42px !important; height: auto !important;
+    padding: 9px 12px !important; margin: 0 !important;
+    border: 0 !important; border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--pp-hybrid-text) !important;
+    font-size: 14px !important; font-weight: 500 !important;
+    text-align: left !important; text-decoration: none !important;
+    box-shadow: none !important;
+  }
+  #pp-sidebar #topnav-container #main-navigation > a > div { display: flex !important; align-items: center !important; gap: 12px !important; padding: 0 !important; margin: 0 !important; }
+  #pp-sidebar #topnav-container #main-navigation > a .icon,
+  #pp-sidebar #topnav-container #main-navigation > a i {
+    width: 20px !important; height: 20px !important;
+    font-size: 18px !important; line-height: 20px !important;
+    text-align: center !important; flex-shrink: 0;
+  }
+  #pp-sidebar #topnav-container #main-navigation > a .title { font-size: 14px !important; line-height: 1.3 !important; padding: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pp-sidebar #topnav-container #main-navigation > a:hover:not(.active) { background: var(--pp-hybrid-navy-3) !important; color: #fff !important; }
+  #pp-sidebar #topnav-container #main-navigation > a.active { background: var(--pp-hybrid-accent) !important; color: #fff !important; font-weight: 600 !important; }
+
+  /* Sub-navigation inside the same sidebar. */
+  #pp-sidebar #sidebar {
+    position: static !important;
+    grid-column: auto !important; grid-row: auto !important;
+    width: auto !important; min-width: 0 !important; max-width: none !important;
+    margin: 0 !important; padding: 6px 12px 24px !important;
+    float: none !important;
+    background: transparent !important;
+    border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--pp-hybrid-text) !important;
+    flex: 1 1 auto;
+  }
+  #pp-sidebar #sidebar header {
+    display: block !important;
+    margin: 16px 0 8px !important; padding: 10px 12px !important;
+    background: #253a58 !important; color: #a9cfff !important;
+    border: 1px solid #334b6c; border-left: 3px solid #60a5fa; border-radius: 7px;
+    font-size: 11px !important; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  }
+  #pp-sidebar #sidebar header a { color: #a9cfff !important; text-decoration: none; }
+  #pp-sidebar #sidebar #sub-navigation { margin: 0; padding: 0; list-style: none; }
+  #pp-sidebar #sidebar #sub-navigation li { margin: 2px 0; }
+  #pp-sidebar #sidebar #sub-navigation li a {
+    display: block; padding: 9px 12px; border-radius: 7px;
+    color: #cbd5e1 !important; background: transparent;
+    font-size: 13px; font-weight: 500; text-decoration: none;
+  }
+  #pp-sidebar #sidebar #sub-navigation li a:hover { background: #2f4768 !important; color: #fff !important; }
+  #pp-sidebar #sidebar #sub-navigation li.active > a,
+  #pp-sidebar #sidebar #sub-navigation li a.active { background: var(--pp-hybrid-accent) !important; color: #fff !important; }
+
+  /* Main area sits to the right of the fixed sidebar. */
+  #inner-wrapper:has(#pp-sidebar) { margin-left: var(--pp-hybrid-sidebar-w) !important; }
+  #inner-wrapper { display: block !important; min-height: 100vh; }
+  #container, #main-wrapper { display: block !important; }
+
+  /* Slim top bar over the content only. */
+  #inner-wrapper > .clear:has(> #headerbar) {
+    position: sticky; top: 0; z-index: 1020;
+    background: #fff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 8px 24px !important;
+    box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  /* Logo lives in the sidebar on desktop; hide the duplicate in the top bar. */
+  #inner-wrapper:has(#pp-sidebar) .left #logo { display: none !important; }
+  #pp-mobile-toggle { display: none !important; }
+  #pp-sidebar-toggle { display: none !important; }
+  #inner-wrapper:has(#pp-sidebar) #pp-sidebar-toggle {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border: 1px solid #e2e8f0; border-radius: 8px;
+    background: #fff; color: #334155; font-size: 18px; cursor: pointer;
+  }
+  #pp-sidebar-toggle:hover { background: #eff6ff; color: #1d4ed8; }
+
+  #inner-wrapper > .clear:has(> #content) { display: block !important; }
+  #content {
+    width: auto !important; min-width: 0 !important;
+    float: none !important; margin: 0 !important;
+    padding: 24px !important;
+    background: var(--pp-hybrid-bg) !important;
+  }
+  #footer { padding: 16px 24px !important; color: var(--pp-hybrid-muted); background: transparent !important; }
+  .pushy { display: none !important; }
+
+  /* Collapsed sidebar: icons only. */
+  body.pp-sidebar-collapsed #pp-sidebar { width: var(--pp-hybrid-sidebar-w-collapsed) !important; }
+  body.pp-sidebar-collapsed #inner-wrapper:has(#pp-sidebar) { margin-left: var(--pp-hybrid-sidebar-w-collapsed) !important; }
+  body.pp-sidebar-collapsed .pp-sidebar-brand #logo a span:not(.pp-mark) { display: none !important; }
+  body.pp-sidebar-collapsed #pp-sidebar #topnav-container #main-navigation > a { justify-content: center !important; padding: 10px 0 !important; }
+  body.pp-sidebar-collapsed #pp-sidebar #topnav-container #main-navigation > a .title,
+  body.pp-sidebar-collapsed #pp-sidebar #topnav-container #main-navigation > a > div .title { display: none !important; }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar header,
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar #sub-navigation li a strong,
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar #sub-navigation li a { font-size: 0 !important; }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar #sub-navigation li a { text-align: center; }
+}
+
+/* ---------- Sentora-style dashboard ---------- */
+#pageContent ul.modules > li .title { font-size: 15px !important; }
+#pageContent .panel, #pageContent .dashboard-stat {
+  border-radius: 12px !important;
+  box-shadow: 0 3px 12px rgba(15,23,42,.05) !important;
+}
+#pageContent h1, #pageContent h2 { color: #17243a; }
+
+/* ---------- Mobile (<=991px): sidebar is an off-canvas drawer ---------- */
+@media (max-width: 991px) {
+  /* v2.2.5 FIX — mobile drawer unclickable (root cause, proven in real Chrome).
+   * Stock pushy.min.css sets `#container { -webkit-perspective: 1000 }`
+   * (Chrome computes it as perspective:1000px). A non-none perspective
+   * makes #container a STACKING CONTEXT, so the drawer's z-index:1040
+   * only competes INSIDE #container (root level 0), while
+   * #pp-mobile-overlay (direct child of <body>, z-index:1035) paints
+   * above the whole page — the overlay intercepts EVERY tap inside the
+   * drawer and just closes it, so no drawer link is ever clickable.
+   * The hybrid drawer is overlay-style and never uses pushy's 3D push
+   * effect, so the perspective is dead weight at mobile widths.
+   * Neutralising it lets the drawer (1040) compete at root level and
+   * sit above the overlay (1035) as intended. Desktop untouched. */
+  #container { -webkit-perspective: none !important; perspective: none !important; }
+  #pp-sidebar {
+    position: fixed !important;
+    left: 0; top: 0; bottom: 0;
+    width: 280px !important; max-width: 85vw !important;
+    z-index: 1040;
+    display: flex !important; flex-direction: column !important;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+    color: var(--pp-hybrid-text);
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform .25s ease;
+    box-shadow: 0 0 40px rgba(0,0,0,.35);
+  }
+  body.pp-menu-open #pp-sidebar { transform: none !important; }
+  body.pp-menu-open #pp-mobile-overlay {
+    display: block !important;
+    position: fixed; inset: 0; z-index: 1035;
+    background: rgba(15,23,42,.5);
+  }
+  #pp-mobile-overlay { display: none; }
+  #pp-sidebar-toggle { display: none !important; }
+  #inner-wrapper:has(#pp-sidebar) #pp-mobile-toggle { display: inline-flex !important; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; font-size: 18px; }
+  #inner-wrapper { margin-left: 0 !important; }
+  #content { padding: 16px !important; width: auto !important; float: none !important; }
+  #pp-sidebar #topnav-container { padding: 14px 12px 6px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  #pp-sidebar #topnav-container #main-navigation { display: flex !important; flex-direction: column !important; gap: 4px !important; }
+  #pp-sidebar #topnav-container #main-navigation > a {
+    display: flex !important; align-items: center !important; gap: 12px !important;
+    padding: 10px 12px !important; border-radius: 8px !important;
+    background: transparent !important; color: var(--pp-hybrid-text) !important;
+    font-size: 14px !important; text-align: left !important; text-decoration: none !important;
+  }
+  #pp-sidebar #topnav-container #main-navigation > a.active { background: var(--pp-hybrid-accent) !important; color: #fff !important; }
+  #pp-sidebar #sidebar { background: transparent !important; border: 0 !important; color: var(--pp-hybrid-text) !important; padding: 6px 12px 24px !important; }
+  #pp-sidebar #sidebar #sub-navigation li a { color: #cbd5e1 !important; display: block; padding: 9px 12px; border-radius: 7px; }
+  #pp-sidebar #sidebar header { color: #a9cfff !important; background: #253a58 !important; border-left: 3px solid #60a5fa; border-radius: 7px; padding: 10px 12px !important; }
+  /* No horizontal overflow from the drawer / content. */
+  html, body { overflow-x: hidden; }
+  #pageContent { min-width: 0; }
+}
+
+/* Logged out: no sidebar in the DOM, so nothing is offset. */
+#pp-mobile-overlay { display: none; }
+
+/* ==========================================================================
+ * PlazaPanel 2.0 — Hybrid layout v2
+ * Main menu (nav_top) moved OUT of the left sidebar into the TOP BAR.
+ * Sidebar now holds ONLY the submenus (nav_left, #sidebar) + a collapsed
+ * Latest News section. The #topnav-container node itself is moved by
+ * plazapanel-hybrid.js v2 between #pp-topnav-desktop-slot (top bar,
+ * >=992px) and #pp-topnav-mobile-slot (sidebar drawer, <=991px).
+ * ISPConfig fills #topnav-container / #sidebar by ID via AJAX, so moving
+ * the container node is safe: links, data-capp and data-load-content hooks
+ * are unchanged. No core ISPConfig file is modified.
+ * ========================================================================== */
+
+/* ---------- Top bar: logo + main menu + search/user/logout (desktop) ---------- */
+@media (min-width: 992px) {
+  /* The top bar is a flex row now: left (logo/toggles), centre (main menu),
+     right (search / account / logout). */
+  #inner-wrapper > .clear.pp-topbar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 6px 24px !important;
+  }
+  .pp-topbar-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+    float: none !important;
+  }
+  /* Logo moved from the dark sidebar to the light top bar: show it again
+     (v1 hid .left #logo) and restyle for a white bar. */
+  #inner-wrapper:has(#pp-sidebar) .pp-topbar-left #logo {
+    display: block !important;
+    margin: 0 !important;
+  }
+  .pp-topbar-left #logo a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+  }
+  .pp-topbar-left #logo .pp-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: #cc151c; color: #fff; font-weight: 800; margin-right: 2px;
+  }
+  .pp-topbar-left #logo .pp-word-panel { color: #2563eb !important; }
+
+  /* Main menu in the top bar: horizontal pills. */
+  #pp-topnav-desktop-slot {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+  }
+  #pp-topnav-desktop-slot::-webkit-scrollbar { display: none !important; }
+  #pp-topnav-desktop-slot #topnav-container {
+    position: static !important;
+    width: auto !important; max-width: none !important;
+    margin: 0 !important; padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  #pp-topnav-desktop-slot #main-navigation {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 0 !important; margin: 0 !important;
+  }
+  #pp-topnav-desktop-slot #main-navigation > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-height: 0 !important; height: auto !important;
+    padding: 8px 12px !important; margin: 0 !important;
+    border: 1px solid transparent !important; border-radius: 8px !important;
+    background: transparent !important;
+    color: #334155 !important;
+    font-size: 13px !important; font-weight: 600 !important;
+    text-align: left !important; text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+  }
+  #pp-topnav-desktop-slot #main-navigation > a > div {
+    display: flex !important; align-items: center !important; gap: 8px !important;
+    padding: 0 !important; margin: 0 !important;
+  }
+  #pp-topnav-desktop-slot #main-navigation > a .icon,
+  #pp-topnav-desktop-slot #main-navigation > a i {
+    width: 18px !important; height: 18px !important;
+    font-size: 16px !important; line-height: 18px !important;
+    text-align: center !important; flex-shrink: 0;
+  }
+  #pp-topnav-desktop-slot #main-navigation > a .title {
+    font-size: 13px !important; line-height: 1.3 !important; padding: 0 !important;
+  }
+  #pp-topnav-desktop-slot #main-navigation > a:hover:not(.active) {
+    background: #eff6ff !important; color: #1d4ed8 !important;
+  }
+  #pp-topnav-desktop-slot #main-navigation > a.active {
+    background: var(--pp-hybrid-accent) !important; color: #fff !important;
+  }
+  /* Header actions on the right of the top bar. */
+  #inner-wrapper > .clear.pp-topbar #headerbar {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+  }
+  /* Mobile slot is empty on desktop. */
+  #pp-topnav-mobile-slot { display: none !important; }
+
+  /* Sidebar is shorter now: submenus only. No brand block any more. */
+  #pp-sidebar .pp-sidebar-brand { display: none !important; }
+  #pp-sidebar #sidebar { padding-top: 14px !important; }
+
+  /* Latest News: collapsed by default. The toggle button is inserted by
+     hybrid.js v2 in front of the "Latest News" header; without JS the news
+     list simply shows as before (progressive enhancement). */
+  #pp-sidebar #sidebar.pp-news-present > header { display: none !important; }
+  #pp-sidebar #sidebar .pp-news-toggle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin: 14px 0 4px !important; padding: 10px 12px !important;
+    border: 1px solid #334b6c !important; border-radius: 7px !important;
+    background: #253a58 !important; color: #a9cfff !important;
+    font-size: 11px !important; font-weight: 700 !important;
+    letter-spacing: .07em !important; text-transform: uppercase !important;
+    cursor: pointer !important; text-align: left !important;
+  }
+  #pp-sidebar #sidebar .pp-news-toggle:hover { background: #2f4768 !important; color: #fff !important; }
+  #pp-sidebar #sidebar .pp-news-toggle .pp-news-chevron {
+    font-size: 12px !important; transition: transform .2s ease;
+  }
+  #pp-sidebar #sidebar.pp-news-collapsed > ul:not(#sub-navigation) { display: none !important; }
+  #pp-sidebar #sidebar:not(.pp-news-collapsed) .pp-news-toggle .pp-news-chevron { transform: rotate(90deg); }
+}
+
+/* ---------- Mobile (<=991px): main menu back inside the drawer ---------- */
+@media (max-width: 991px) {
+  /* Top bar stays a flex row, but the desktop menu slot is empty/hidden. */
+  #inner-wrapper > .clear.pp-topbar {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px 12px !important;
+    padding: 8px 12px !important;
+  }
+  .pp-topbar-left { display: flex !important; align-items: center !important; gap: 8px !important; flex-shrink: 0 !important; float: none !important; }
+  #inner-wrapper:has(#pp-sidebar) .pp-topbar-left #logo { display: block !important; margin: 0 !important; }
+  .pp-topbar-left #logo a { color: #0f172a !important; text-decoration: none !important; font-size: 16px !important; font-weight: 700 !important; white-space: nowrap !important; }
+  .pp-topbar-left #logo .pp-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 7px;
+    background: #cc151c; color: #fff; font-weight: 800; margin-right: 2px;
+  }
+  .pp-topbar-left #logo .pp-word-panel { color: #2563eb !important; }
+  #pp-topnav-desktop-slot { display: none !important; }
+  #inner-wrapper > .clear.pp-topbar #headerbar { flex: 1 1 auto !important; min-width: 0 !important; margin-left: auto !important; }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-search { flex: 1 1 120px !important; min-width: 0 !important; }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-search input { min-width: 0 !important; }
+  .pp-header-username { display: none !important; }
+
+  /* Drawer: main menu (moved back into the sidebar by JS) on top,
+     submenus / news below it. Reuse the v1 vertical dark styling. */
+  #pp-topnav-mobile-slot { display: block !important; }
+  #pp-sidebar #topnav-container {
+    position: static !important;
+    width: auto !important; max-width: none !important;
+    margin: 0 !important; padding: 14px 12px 6px !important;
+    background: transparent !important; border: 0 !important;
+    box-shadow: none !important; overflow: visible !important;
+    flex-shrink: 0;
+  }
+  #pp-sidebar #topnav-container #main-navigation {
+    display: flex !important; flex-direction: column !important; gap: 4px !important;
+  }
+  #pp-sidebar #topnav-container #main-navigation > a {
+    display: flex !important; align-items: center !important; gap: 12px !important;
+    padding: 10px 12px !important; border-radius: 8px !important;
+    background: transparent !important; color: var(--pp-hybrid-text) !important;
+    font-size: 14px !important; text-align: left !important; text-decoration: none !important;
+  }
+  #pp-sidebar #topnav-container #main-navigation > a.active {
+    background: var(--pp-hybrid-accent) !important; color: #fff !important;
+  }
+  /* Latest News toggle in the drawer, same collapsed-by-default behaviour. */
+  #pp-sidebar #sidebar.pp-news-present > header { display: none !important; }
+  #pp-sidebar #sidebar .pp-news-toggle {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    width: 100% !important; margin: 14px 0 4px !important; padding: 10px 12px !important;
+    border: 1px solid #334b6c !important; border-radius: 7px !important;
+    background: #253a58 !important; color: #a9cfff !important;
+    font-size: 11px !important; font-weight: 700 !important;
+    letter-spacing: .07em !important; text-transform: uppercase !important;
+    cursor: pointer !important; text-align: left !important;
+  }
+  #pp-sidebar #sidebar.pp-news-collapsed > ul:not(#sub-navigation) { display: none !important; }
+  #pp-sidebar #sidebar:not(.pp-news-collapsed) .pp-news-toggle .pp-news-chevron { transform: rotate(90deg); }
+}
+
+/* ==========================================================================
+ * PlazaPanel 2.1 — Fix top-bar overflow (user icon / logout clipped)
+ * ROOT CAUSE: #inner-wrapper is width:100% (from plazapanel-bundle.css)
+ * PLUS margin-left:240px for the fixed sidebar, so the whole main area —
+ * top bar included — runs 240px past the right edge of the viewport.
+ * The search box ended near the viewport edge, the user avatar was cut
+ * to a sliver, and the logout button was pushed off-screen entirely.
+ * FIX: width:auto on #inner-wrapper so margin-left actually shrinks it,
+ * plus box-sizing and shrinkable header items so the bar fits at
+ * desktop widths. Logout is never hidden to make room.
+ * ========================================================================== */
+@media (min-width: 992px) {
+  html, body { overflow-x: hidden !important; }
+  #inner-wrapper:has(#pp-sidebar) {
+    margin-left: var(--pp-hybrid-sidebar-w) !important;
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  body.pp-sidebar-collapsed #inner-wrapper:has(#pp-sidebar) {
+    margin-left: var(--pp-hybrid-sidebar-w-collapsed) !important;
+    width: auto !important;
+  }
+  #inner-wrapper > .clear.pp-topbar {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    padding: 6px 20px 6px 16px !important;
+  }
+  /* Logo: never clip the final letter. ispconfig.css gives #logo a fixed
+     200px width and bundle.css a 175px min-width; let it size to content. */
+  .pp-topbar-left #logo {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+    padding-right: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  .pp-topbar-left #logo a {
+    width: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  /* Header actions: allow the group to shrink, never push items off-screen. */
+  #inner-wrapper > .clear.pp-topbar #headerbar {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+  }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-actions {
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+  }
+  #searchform.pp-header-search {
+    flex: 0 1 260px !important;
+    width: 260px !important;
+    min-width: 0 !important;
+  }
+  .pp-header-account { flex-shrink: 0 !important; }
+  #logout-button.pp-header-logout {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  /* Narrower desktops: shrink search first, then menu pills, never the
+     account/logout buttons. */
+  @media (max-width: 1400px) {
+    #searchform.pp-header-search { flex-basis: 200px !important; width: 200px !important; }
+    #pp-topnav-desktop-slot #main-navigation > a { padding: 8px 10px !important; }
+    .pp-header-username { max-width: 110px !important; }
+  }
+  @media (max-width: 1180px) {
+    #searchform.pp-header-search { flex-basis: 170px !important; width: 170px !important; }
+    .pp-header-username { display: none !important; }
+  }
+}
+
+/* ==========================================================================
+   PlazaPanel 2.2 — CWP/Sentora grouped icon-grid dashboard
+   --------------------------------------------------------------------------
+   The dashboard modules list is regrouped by plazapanel-hybrid.js into
+   <div class="pp-dash-sections"> holding one <section class="pp-dash-section">
+   per group, each with a dark header bar and a <ul class="modules
+   pp-dash-grid"> inside. This CSS styles only those section wrappers, the
+   header bars and the smaller quick-link cards. The module cards themselves
+   keep the exact look from plazapanel-dashboard-cards.css (loaded before
+   this file): same 200px white cards, same icon tile, same title, same
+   stretched "Go to" link. Without JS the flat module grid still shows,
+   untouched by these rules.
+   ========================================================================== */
+
+/* Stack of sections, below the "Available Modules" <h2>. */
+#pageContent .pp-dash-sections {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+  margin: 0 0 30px !important;
+}
+
+/* Section: white body with a dark Sentora-style header bar. */
+#pageContent .pp-dash-section {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .035) !important;
+}
+
+/* Dark header bar: navy background, white text, chevron on the right.
+   It is a <button>, so it is keyboard-focusable and announces its
+   collapsed state via aria-expanded. */
+#pageContent .pp-dash-section-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 13px 16px !important;
+  background: #1e293b !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+#pageContent .pp-dash-section-head:hover {
+  background: #273449 !important;
+}
+#pageContent .pp-dash-section-head:focus-visible {
+  outline: 3px solid #93c5fd !important;
+  outline-offset: -3px !important;
+}
+#pageContent .pp-dash-head-icon {
+  font-size: 16px !important;
+  color: #93c5fd !important;
+  flex-shrink: 0 !important;
+}
+#pageContent .pp-dash-head-title {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#pageContent .pp-dash-chevron {
+  flex-shrink: 0 !important;
+  font-size: 13px !important;
+  color: #cbd5e1 !important;
+  transition: transform .18s ease !important;
+}
+#pageContent .pp-dash-section.pp-dash-collapsed .pp-dash-chevron {
+  transform: rotate(-90deg) !important;
+}
+#pageContent .pp-dash-section.pp-dash-collapsed .pp-dash-grid {
+  display: none !important;
+}
+
+/* Grid inside a section: 4 columns on desktop. The module cards inside
+   keep their dashboard-cards.css sizing (200px tall); only the section
+   padding and column count are set here. */
+#pageContent ul.modules.pp-dash-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 18px !important;
+}
+
+/* ---- Quick-link cards: smaller than module cards -----------------------
+   A compact icon tile (light-blue #dbeafe tile + blue icon) with the label
+   below. They are plain <li class="pp-quick"> with a data-load-content
+   link, so ISPConfig's delegated click handling loads them in place.
+   Overrides needed here because dashboard-cards.css sizes every
+   ul.modules > li as a 200px module card and stretches its anchor. */
+#pageContent ul.modules.pp-dash-grid > li.pp-quick {
+  height: auto !important;
+  min-height: 118px !important;
+  padding: 0 !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick:hover {
+  transform: translateY(-2px) !important;
+  border-color: #93b4f9 !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .10) !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 118px !important;
+  margin: 0 !important;
+  padding: 18px 10px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  color: #1e293b !important;
+  text-decoration: none !important;
+  text-align: center !important;
+  cursor: pointer !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > span.fa {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: #dbeafe !important;
+  color: #2563eb !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > .pp-quick-title {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #1e293b !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+
+/* Mobile: 2 columns per grid, tighter section spacing. */
+@media (max-width: 767px) {
+  #pageContent .pp-dash-sections {
+    gap: 12px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    padding: 12px !important;
+  }
+  #pageContent .pp-dash-section-head {
+    padding: 11px 14px !important;
+    font-size: 14px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick {
+    min-height: 104px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+    min-height: 104px !important;
+    padding: 14px 8px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a > span.fa {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 18px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pageContent .pp-dash-chevron {
+    transition: none !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick {
+    transition: none !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   PlazaPanel 2.2.1 — Tighten dashboard cards
+   --------------------------------------------------------------------------
+   Problem (from the user's screenshot, v2.2): the module cards were
+   200px tall — icon tile 80px absolutely positioned at top:35px, title
+   absolutely positioned at top:130px — so each card was ~50px of icon +
+   label floating in ~200px of white space, and the module card was far
+   taller than the 118px quick-link cards beside it. Fix, in this file
+   only (it loads last, so these !important rules beat
+   plazapanel-dashboard-cards.css): drop the absolute positioning, lay
+   icon + label out as one compact centred flex column, and give module
+   and quick-link cards the SAME 120px min-height so every grid row lines
+   up. No links, icons or grouping change — sizing/polish only.
+   Old -> new: module card 200px -> min-height 120px; icon tile 80px /
+   48px glyph -> 52px / 28px glyph; title 19px/750 -> 15px/700; card
+   padding 0 (absolute layout) -> 16px 10px flex; radius 18px -> 12px.
+   Quick-link card 118px -> 120px min-height (same as module cards),
+   icon tile 44px -> 48px, anchor padding 18px -> 14px, gap 10px -> 8px.
+   ========================================================================== */
+
+/* Grid: slightly tighter gutters so the shorter cards read as one grid. */
+#pageContent ul.modules.pp-dash-grid {
+  gap: 14px !important;
+  padding: 16px !important;
+}
+
+/* ---- Module cards: compact flex column, icon directly above label ---- */
+#pageContent ul.modules > li:not(.pp-quick) {
+  height: auto !important;
+  min-height: 120px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 16px 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+#pageContent ul.modules > li:not(.pp-quick):hover {
+  transform: translateY(-2px) !important;
+  border-color: #93b4f9 !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .10) !important;
+}
+/* Icon tile: static, centred by the flex column — no more absolute
+   top:35px + translateX(-50%) leaving dead space above and below. */
+#pageContent ul.modules > li:not(.pp-quick) .icon,
+#pageContent ul.modules > li:not(.pp-quick) [class^="icon-"],
+#pageContent ul.modules > li:not(.pp-quick) [class*=" icon-"] {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  float: none !important;
+  border-radius: 12px !important;
+  background: #dbeafe !important;
+  color: #2563eb !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+}
+/* Label: static, directly under the icon, one tight line-height. */
+#pageContent ul.modules > li:not(.pp-quick) .title {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  transform: none !important;
+  float: none !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #1e293b !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+
+/* ---- Quick-link cards: same 120px min-height, same polish ------------ */
+#pageContent ul.modules.pp-dash-grid > li.pp-quick {
+  min-height: 120px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+  min-height: 120px !important;
+  gap: 8px !important;
+  padding: 14px 10px !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > span.fa {
+  width: 48px !important;
+  height: 48px !important;
+}
+
+/* Mobile: both card types stay the same height, a touch shorter. */
+@media (max-width: 767px) {
+  #pageContent ul.modules.pp-dash-grid {
+    gap: 12px !important;
+    padding: 12px !important;
+  }
+  #pageContent ul.modules > li:not(.pp-quick) {
+    min-height: 108px !important;
+    gap: 8px !important;
+    padding: 12px 8px !important;
+  }
+  #pageContent ul.modules > li:not(.pp-quick) .icon,
+  #pageContent ul.modules > li:not(.pp-quick) [class^="icon-"],
+  #pageContent ul.modules > li:not(.pp-quick) [class*=" icon-"] {
+    width: 46px !important;
+    height: 46px !important;
+    font-size: 24px !important;
+  }
+  #pageContent ul.modules > li:not(.pp-quick) .title {
+    font-size: 14px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick,
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+    min-height: 108px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+    padding: 12px 8px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a > span.fa {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 18px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pageContent ul.modules > li:not(.pp-quick) {
+    transition: none !important;
+  }
+  #pageContent ul.modules > li:not(.pp-quick):hover,
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   PlazaPanel 2.2.2 — CWP-style resource strip + Server Information panel
+   --------------------------------------------------------------------------
+   The strip sits above "Available Modules", CWP-style: one compact card
+   per resource — small-caps label, big blue value, "/ limit" sub-label,
+   light-blue icon tile on the right. The Server Information panel below
+   it is a white card with label/value rows (CWP's right-hand panel), in
+   two columns on desktop. Both are built by plazapanel-hybrid.js from
+   data ISPConfig already renders/serves; the CSS only lays them out.
+   Mobile: strip 2 columns, server-info rows 1 column.
+   ========================================================================== */
+
+#pageContent .pp-toparea {
+  margin: 0 0 20px 0 !important;
+}
+
+/* ---- Resource strip ---- */
+#pageContent .pp-resource-strip {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  gap: 12px !important;
+  margin-bottom: 16px !important;
+}
+#pageContent .pp-strip-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  min-height: 76px !important;
+  padding: 12px 14px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+#pageContent a.pp-strip-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #93b4f9 !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .10) !important;
+  text-decoration: none !important;
+}
+#pageContent .pp-strip-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+#pageContent .pp-strip-label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  color: #64748b !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#pageContent .pp-strip-value {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  color: #2563eb !important;
+  white-space: nowrap !important;
+}
+#pageContent .pp-strip-limit {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+}
+#pageContent .pp-strip-icon {
+  flex: 0 0 auto !important;
+  width: 44px !important;
+  height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  background: #dbeafe !important;
+  color: #2563eb !important;
+  font-size: 20px !important;
+}
+
+/* ---- Server Information panel ---- */
+#pageContent .pp-serverinfo {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+#pageContent .pp-serverinfo-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px 16px !important;
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+#pageContent .pp-serverinfo-head-icon {
+  font-size: 15px !important;
+  color: #93c5fd !important;
+}
+#pageContent .pp-serverinfo-head-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+}
+#pageContent .pp-serverinfo-rows {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  padding: 6px 16px 10px 16px !important;
+}
+#pageContent .pp-serverinfo-row {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 9px 0 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  font-size: 13px !important;
+}
+#pageContent .pp-serverinfo-label {
+  flex: 0 0 auto !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+}
+#pageContent .pp-serverinfo-value {
+  flex: 1 1 auto !important;
+  text-align: right !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+#pageContent .pp-serverinfo-badge {
+  display: inline-block !important;
+  padding: 2px 10px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: #dcfce7 !important;
+  color: #166534 !important;
+}
+#pageContent .pp-serverinfo-badge.pp-state-warning {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+}
+#pageContent .pp-serverinfo-badge.pp-state-critical {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+}
+#pageContent .pp-serverinfo-badge.pp-state-unknown {
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+}
+#pageContent .pp-serverinfo-bar {
+  display: block !important;
+  height: 6px !important;
+  margin-top: 5px !important;
+  border-radius: 999px !important;
+  background: #e2e8f0 !important;
+  overflow: hidden !important;
+}
+#pageContent .pp-serverinfo-fill {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: #2563eb !important;
+}
+
+@media (max-width: 767px) {
+  #pageContent .pp-resource-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  #pageContent .pp-strip-card {
+    min-height: 68px !important;
+    padding: 10px 12px !important;
+  }
+  #pageContent .pp-strip-value {
+    font-size: 19px !important;
+  }
+  #pageContent .pp-strip-icon {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 18px !important;
+  }
+  #pageContent .pp-serverinfo-rows {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* ==========================================================================
+   PlazaPanel 2.2.3 — Consistent centred cards, tighter main margins,
+   tidier top
+   --------------------------------------------------------------------------
+   Root cause of the inconsistency (user's screenshot, v2.2.2): the MODULE
+   card markup is li > div.clear > (icon div + div.left > div.title) +
+   a.btn. v2.2.1 made the li a flex column, but the icon and title live
+   inside div.clear, which plazapanel-bundle.css lays out as a flex ROW
+   (display:flex; align-items:center; gap:14px) — so the icon sat LEFT
+   and the title RIGHT, while the QUICK-LINK cards (li.pp-quick > a, flex
+   column) had the icon ABOVE the title, centred. Fix: restyle div.clear
+   as a vertical centred flex column, and unify BOTH card types on one
+   set of measurements — 48px icon tile, 22px glyph, 14px/700 label,
+   8px icon-to-label gap, 120px min-height, 14px 10px padding, 12px
+   radius. The stretched invisible a.btn (whole-card click) is untouched.
+   Margins: the content column carried 24px outer padding and #pageContent
+   another 26px, plus 20px/30px vertical gaps — about 50px of dead space
+   on each side. Now 16px outer / 18px inner (desktop), 10px / 12px on
+   mobile. Top bar side padding 24px -> 16px so its edges line up with
+   the content below. No links, icons, grouping or collapse change.
+   ========================================================================== */
+
+/* ---- 1. Module cards: icon on top, title under it, centred ------------ */
+/* The row comes from div.clear; make it a vertical centred column. */
+#pageContent ul.modules > li:not(.pp-quick) > div.clear {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+}
+/* The .left wrapper around the title becomes a centred full-width block. */
+#pageContent ul.modules > li:not(.pp-quick) > div.clear > div.left {
+  float: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+/* One shared icon tile for module cards: 48px, centred glyph. */
+#pageContent ul.modules > li:not(.pp-quick) .icon,
+#pageContent ul.modules > li:not(.pp-quick) [class^="icon-"],
+#pageContent ul.modules > li:not(.pp-quick) [class*=" icon-"] {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  float: none !important;
+  border-radius: 12px !important;
+  background: #dbeafe !important;
+  color: #2563eb !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+}
+/* One shared label for module cards: 14px/700, centred, under the icon. */
+#pageContent ul.modules > li:not(.pp-quick) .title {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  float: none !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #1e293b !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+/* Module card body: same 120px / padding as quick links. */
+#pageContent ul.modules > li:not(.pp-quick) {
+  min-height: 120px !important;
+  gap: 0 !important;
+  padding: 14px 10px !important;
+}
+
+/* ---- 2. Quick-link cards: same measurements as module cards ---------- */
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+  min-height: 120px !important;
+  gap: 8px !important;
+  padding: 14px 10px !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > span.fa {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 22px !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > .pp-quick-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+/* ---- 3. Tighter main-content margins, all four sides ------------------ */
+/* Outer content column: 24px -> 16px desktop. */
+#inner-wrapper > .clear:has(> #content) {
+  padding: 16px !important;
+}
+/* The white content card itself: 26px -> 18px desktop. */
+#pageContent {
+  padding: 18px !important;
+}
+
+/* ---- 4. Tidier top ------------------------------------------------------ */
+#pageContent .page-header {
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  border-bottom: 0 !important;
+}
+#pageContent .page-header h1 {
+  font-size: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#pageContent h2 {
+  margin: 14px 0 12px !important;
+  font-size: 20px !important;
+}
+#pageContent .pp-toparea {
+  margin: 0 0 14px !important;
+}
+#pageContent .pp-resource-strip {
+  margin-bottom: 12px !important;
+}
+#pageContent .pp-dash-sections {
+  gap: 14px !important;
+  margin: 0 0 20px !important;
+}
+#pageContent ul.modules.pp-dash-grid {
+  padding: 14px !important;
+}
+#pageContent .pp-dash-section-head {
+  padding: 12px 14px !important;
+}
+/* Top bar: 24px side padding -> 16px, so its edges line up with the
+   content column below; gap 16px -> 12px. */
+@media (min-width: 992px) {
+  #inner-wrapper > .clear.pp-topbar {
+    gap: 12px !important;
+    padding: 6px 16px !important;
+  }
+}
+
+/* ---- 5. Mobile: same consistency, tighter still ------------------------ */
+@media (max-width: 991px) {
+  #inner-wrapper > .clear:has(> #content) {
+    padding: 10px !important;
+  }
+  #pageContent {
+    padding: 12px !important;
+  }
+}
+@media (max-width: 767px) {
+  #pageContent ul.modules > li:not(.pp-quick) {
+    min-height: 108px !important;
+    padding: 12px 8px !important;
+  }
+  #pageContent ul.modules > li:not(.pp-quick) .icon,
+  #pageContent ul.modules > li:not(.pp-quick) [class^="icon-"],
+  #pageContent ul.modules > li:not(.pp-quick) [class*=" icon-"] {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 20px !important;
+  }
+  #pageContent ul.modules > li:not(.pp-quick) .title,
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a > .pp-quick-title {
+    font-size: 13px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick,
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+    min-height: 108px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+    padding: 12px 8px !important;
+  }
+  #pageContent ul.modules.pp-dash-grid > li.pp-quick > a > span.fa {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 20px !important;
+  }
+  #pageContent .page-header h1 {
+    font-size: 21px !important;
+  }
+  #pageContent h2 {
+    font-size: 18px !important;
+  }
+}
+
+/* ==========================================================================
+   PlazaPanel 2.2.4 — Collapsible Server Info, 3-column feature area,
+   2-column module sections, mobile menu fix, collapsible sidebar
+   everywhere
+   --------------------------------------------------------------------------
+   1. Server Information is collapsible now (header is a <button>, built
+      by hybrid.js): click toggles .pp-serverinfo-collapsed, state in
+      localStorage (pp-serverinfo-collapsed), expanded by default.
+   2. Server Information rows: 3 columns >=1200px, 2 columns 768-1199px
+      (the base rule), 1 column <=767px (existing rule).
+   3. Available Modules sections: 2-column grid >=1200px (Sentora-style),
+      single column below so the 4-column card grids inside each section
+      keep room to breathe. Internal card grids unchanged (4 cols desktop
+      / 2 cols mobile); the "More" section flows as the last grid item.
+   4. MOBILE MENU — root cause: stock responsive.min.css hides
+      #main-navigation AND #sidebar below 670px
+      (@media (max-width:670px){#main-navigation,#sidebar{display:none}}).
+      Hybrid rescued #main-navigation (display:flex !important on the
+      drawer copy) but never declared display on #sidebar itself, so on
+      a real phone the drawer slid open showing only the top-level
+      module links — every submenu link and Latest News was invisible.
+      Fix: #pp-sidebar #sidebar { display:block !important } below
+      991px. Also: the closed drawer is now visibility:hidden (+ inert
+      via JS) so its links can't be tabbed to while hidden; the drawer
+      main-nav links are forced back to the vertical row layout
+      (horizontal-nav.css turns them into a 4-column icon grid below
+      767px, which is wrong inside a 280px drawer); and the drawer gets
+      its own close button, because #pp-mobile-overlay covers the top
+      bar while open, so the hamburger itself can't be tapped to close.
+   5. Sidebar collapse works on mobile/tablet too: #pp-sidebar-toggle is
+      shown below 991px, the collapsed state is restored on every
+      screen (no longer stripped on breakpoint change), and a collapsed
+      drawer becomes a 68px icon rail (submenus hidden, module icons
+      only) instead of breaking the drawer.
+   ========================================================================== */
+
+/* ---- 1. Collapsible Server Information ---- */
+#pageContent .pp-serverinfo-head {
+  width: 100% !important;
+  font-family: inherit !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  border: 0 !important;
+}
+#pageContent .pp-serverinfo-head:hover { background: #273449 !important; }
+#pageContent .pp-serverinfo-head:focus-visible {
+  outline: 3px solid #93c5fd !important;
+  outline-offset: -3px !important;
+}
+#pageContent .pp-serverinfo-head-title { flex: 1 1 auto !important; min-width: 0 !important; }
+#pageContent .pp-serverinfo-chevron {
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+  font-size: 12px !important;
+  color: #cbd5e1 !important;
+  transition: transform .18s ease !important;
+}
+#pageContent .pp-serverinfo.pp-serverinfo-collapsed .pp-serverinfo-chevron { transform: rotate(-90deg) !important; }
+#pageContent .pp-serverinfo.pp-serverinfo-collapsed .pp-serverinfo-rows { display: none !important; }
+
+/* ---- 2. Server Information rows: 3 columns on wide desktop ---- */
+@media (min-width: 1200px) {
+  #pageContent .pp-serverinfo-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 28px !important;
+  }
+}
+
+/* ---- 3. Module sections: 2 columns on wide desktop ---- */
+@media (min-width: 1200px) {
+  #pageContent .pp-dash-sections {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+  }
+}
+
+/* ---- 4+5. Mobile drawer + collapsible sidebar everywhere ---- */
+#pp-sidebar .pp-sidebar-close { display: none !important; }
+
+@media (max-width: 991px) {
+  /* Root-cause fix: stock responsive.min.css sets #sidebar{display:none}
+     below 670px; hybrid never re-declared display on it, so the drawer
+     opened with no submenu on phones. */
+  #pp-sidebar #sidebar { display: block !important; }
+
+  /* Closed drawer: truly hidden, not just translated off-screen. */
+  #pp-sidebar {
+    visibility: hidden;
+    transition: transform .25s ease, visibility .25s ease;
+  }
+  body.pp-menu-open #pp-sidebar { visibility: visible; }
+
+  /* Drawer main-nav links: vertical rows. horizontal-nav.css turns them
+     into a 4-column icon grid below 767px — wrong inside a 280px drawer. */
+  #pp-sidebar #topnav-container #main-navigation > a {
+    flex-direction: row !important;
+    min-height: 44px !important;
+  }
+
+  /* In-drawer close button: the overlay covers the top bar while the
+     drawer is open, so the hamburger can't be tapped to close it. */
+  #pp-sidebar .pp-sidebar-close {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 14px 16px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.08) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .07em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    text-align: left !important;
+  }
+  #pp-sidebar .pp-sidebar-close:hover { background: rgba(255,255,255,.06) !important; }
+  #pp-sidebar .pp-sidebar-close-x { font-size: 22px !important; line-height: 1 !important; font-weight: 400 !important; }
+
+  /* Collapse toggle: visible on mobile/tablet too. */
+  #inner-wrapper:has(#pp-sidebar) #pp-sidebar-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: #334155 !important;
+    font-size: 18px !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Collapsed drawer: slim 68px icon rail; submenus hidden. */
+  body.pp-sidebar-collapsed #pp-sidebar {
+    width: 68px !important;
+    max-width: 68px !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #topnav-container { padding: 14px 6px 6px !important; }
+  body.pp-sidebar-collapsed #pp-sidebar #topnav-container #main-navigation > a {
+    justify-content: center !important;
+    padding: 10px 0 !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #topnav-container #main-navigation > a .title,
+  body.pp-sidebar-collapsed #pp-sidebar #topnav-container #main-navigation > a > div .title { display: none !important; }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar { display: none !important; }
+  body.pp-sidebar-collapsed #pp-sidebar .pp-sidebar-close { justify-content: center !important; padding: 14px 0 !important; }
+  body.pp-sidebar-collapsed #pp-sidebar .pp-sidebar-close-label { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pageContent .pp-serverinfo-chevron { transition: none !important; }
+  #pp-sidebar { transition: none !important; }
+}
+
+/* ==========================================================================
+   PlazaPanel 2.2.6 — Holistic mobile review (cellphone photos, Dec 5)
+   - Top bar wrapped to TWO rows (stock responsive.min.css forces
+     #headerbar{float:left;width:100%} below 600px; hybrid allowed
+     flex-wrap). The << toggle did nothing on mobile (drawer, not a
+     collapsible rail) and was tapped by accident.
+   - Drawer: 8 top-level links FIRST, then submenus/news — very long;
+     module titles centred, not left-aligned. Latest News stayed
+     EXPANDED: its <ul> IS a #sub-navigation in the real sidenav
+     template, so `ul:not(#sub-navigation)` never hid it.
+   - Resource strip overflowed horizontally: nowrap value + 44px icon
+     inside minmax(150px,1fr) columns, MEMORY cut off at right edge.
+   - Server Information "Server" row showed raw untranslated key
+     `monitor_serverstate_server_txt: hosting...` — fixed in JS.
+   - Drawer "jaggy": transform+visibility transitioned with plain
+     `ease`, no will-change/translate3d, overlay snapped in instantly.
+   ========================================================================== */
+
+/* ---- A. Single-row top bar on mobile; << removed on mobile ---- */
+@media (max-width: 991px) {
+  #pp-sidebar-toggle { display: none !important; }
+  #inner-wrapper > .clear.pp-topbar {
+    flex-wrap: nowrap !important; gap: 8px !important;
+    padding: 8px 10px !important; align-items: center !important; min-width: 0 !important;
+  }
+  .pp-topbar-left { gap: 6px !important; flex: 0 0 auto !important; min-width: 0 !important; }
+  #inner-wrapper:has(#pp-sidebar) #pp-mobile-toggle {
+    width: 44px !important; height: 44px !important; flex: 0 0 auto !important; font-size: 20px !important;
+  }
+  #inner-wrapper > .clear.pp-topbar #headerbar {
+    float: none !important; width: auto !important; flex: 1 1 auto !important; min-width: 0 !important;
+    margin-left: 0 !important; display: flex !important; align-items: center !important; justify-content: flex-end !important;
+  }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-actions {
+    display: flex !important; align-items: center !important; justify-content: flex-end !important;
+    gap: 8px !important; flex-wrap: nowrap !important; flex: 1 1 auto !important; min-width: 0 !important; margin: 0 !important;
+  }
+  #searchform.pp-header-search { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; margin: 0 !important; }
+  #searchform.pp-header-search .input-group { display: flex !important; width: 100% !important; }
+  #searchform.pp-header-search input { min-width: 0 !important; width: 100% !important; flex: 1 1 auto !important; }
+  #searchform.pp-header-search .input-group-btn { flex: 0 0 auto !important; }
+  #searchform.pp-header-search .input-group-btn button { width: 40px !important; height: 34px !important; padding: 0 !important; }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-account {
+    flex: 0 0 auto !important; width: 40px !important; height: 40px !important; min-width: 0 !important;
+    padding: 0 !important; margin: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-account .pp-header-avatar { width: 40px !important; height: 40px !important; margin: 0 !important; }
+  #logout-button.pp-header-logout {
+    flex: 0 0 auto !important; width: 44px !important; height: 44px !important; min-width: 0 !important;
+    padding: 0 !important; margin: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  }
+  #logout-button.pp-header-logout span:last-child { display: none !important; }
+  #logout-button.pp-header-logout .glyphicon { margin: 0 !important; font-size: 18px !important; }
+}
+@media (max-width: 480px) {
+  .pp-topbar-left #logo a { font-size: 15px !important; }
+  .pp-topbar-left #logo .pp-mark { width: 26px !important; height: 26px !important; }
+  #inner-wrapper > .clear.pp-topbar { gap: 6px !important; padding: 8px !important; }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-actions { gap: 6px !important; }
+}
+
+/* ---- B. Smooth drawer: composited slide + fading overlay ---- */
+@media (max-width: 991px) {
+  #pp-sidebar {
+    transform: translate3d(-105%, 0, 0) !important;
+    transition: transform .3s cubic-bezier(.32, .72, .24, 1), visibility 0s linear .3s !important;
+    will-change: transform !important; backface-visibility: hidden !important;
+    -webkit-overflow-scrolling: touch !important; overscroll-behavior: contain !important;
+  }
+  body.pp-menu-open #pp-sidebar {
+    transform: translate3d(0, 0, 0) !important;
+    transition: transform .3s cubic-bezier(.32, .72, .24, 1), visibility 0s !important;
+    visibility: visible !important;
+  }
+  #pp-mobile-overlay {
+    display: block !important; position: fixed !important; inset: 0 !important;
+    z-index: 1035 !important; background: rgba(15, 23, 42, .5) !important;
+    opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+    transition: opacity .3s ease, visibility 0s linear .3s !important;
+  }
+  body.pp-menu-open #pp-mobile-overlay {
+    display: block !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
+    transition: opacity .3s ease, visibility 0s !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pp-sidebar, #pp-mobile-overlay { transition: none !important; }
+}
+
+/* ---- C. Drawer: submenus first, Modules as a collapsed accordion ---- */
+@media (max-width: 991px) {
+  #pp-sidebar .pp-sidebar-close { order: 0 !important; }
+  #pp-sidebar #sidebar { order: 1 !important; }
+  #pp-sidebar #pp-topnav-mobile-slot { order: 2 !important; display: block !important; }
+  #pp-sidebar #topnav-container #main-navigation > a { justify-content: flex-start !important; text-align: left !important; }
+  #pp-sidebar #topnav-container #main-navigation > a > div { flex: 0 0 auto !important; text-align: left !important; }
+  #pp-sidebar #topnav-container #main-navigation > a > div.title { display: block !important; flex: 1 1 auto !important; text-align: left !important; }
+  #pp-sidebar #topnav-container #main-navigation > a > div:first-child { flex: 0 0 24px !important; width: 24px !important; text-align: center !important; }
+  #pp-sidebar .pp-modules-toggle {
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    width: 100% !important; margin: 14px 0 4px !important; padding: 10px 12px !important;
+    border: 1px solid #334b6c !important; border-radius: 7px !important;
+    background: #253a58 !important; color: #a9cfff !important;
+    font-size: 11px !important; font-weight: 700 !important; letter-spacing: .07em !important; text-transform: uppercase !important;
+    cursor: pointer !important; text-align: left !important;
+  }
+  #pp-sidebar .pp-modules-toggle:hover { background: #2f4768 !important; color: #fff !important; }
+  #pp-sidebar .pp-modules-toggle .pp-modules-chevron { font-size: 12px !important; transition: transform .2s ease !important; }
+  #pp-sidebar:not(.pp-topnav-collapsed) .pp-modules-toggle .pp-modules-chevron { transform: rotate(90deg) !important; }
+  #pp-sidebar.pp-topnav-collapsed #topnav-container { display: none !important; }
+  #pp-sidebar #sidebar.pp-news-collapsed .pp-news-list { display: none !important; }
+}
+@media (min-width: 992px) {
+  #pp-sidebar .pp-modules-toggle { display: none !important; }
+}
+
+/* ---- D. Resource strip: no horizontal overflow on mobile ---- */
+@media (max-width: 991px) {
+  #pageContent .pp-resource-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  #pageContent .pp-strip-card { min-width: 0 !important; overflow: hidden !important; }
+  #pageContent .pp-strip-body { min-width: 0 !important; }
+  #pageContent .pp-strip-value { white-space: normal !important; overflow-wrap: anywhere !important; }
+  #pageContent .pp-toparea { min-width: 0 !important; }
+}
+@media (max-width: 480px) {
+  #pageContent .pp-strip-card { padding: 10px !important; gap: 8px !important; min-height: 64px !important; }
+  #pageContent .pp-strip-icon { width: 34px !important; height: 34px !important; font-size: 16px !important; }
+  #pageContent .pp-strip-value { font-size: 18px !important; }
+  #pageContent .pp-strip-limit { font-size: 11px !important; }
+  #pageContent .pp-strip-label { font-size: 10px !important; }
+  #pageContent .pp-serverinfo-row { flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; padding: 10px 0 !important; }
+  #pageContent .pp-serverinfo-value { text-align: left !important; width: 100% !important; }
+  #pageContent .pp-serverinfo-bar { width: 100% !important; }
+}
+
+/* v2.2.6b — follow-up fixes found in real-Chrome testing:
+   - The << toggle still showed: the v2.2.4 mobile rule
+     `#inner-wrapper:has(#pp-sidebar) #pp-sidebar-toggle` has higher
+     specificity than the bare `#pp-sidebar-toggle` rule, so it won.
+     Hide it with the same high-specificity selector.
+   - The logo was still 200px wide on mobile (ispconfig.css fixed
+     width; the v2.1 width:auto fix is desktop-only), squeezing the
+     search to 0px wide. Logo must size to content on mobile too.
+   - Search flex-basis lost to an earlier higher-specificity rule
+     (`#inner-wrapper > .clear.pp-topbar #headerbar .pp-header-search`
+     flex:1 1 120px). Re-declare it with that same selector.
+   - At <=480px the full "PlazaPanel" wordmark leaves ~60px for the
+     search input; show only the P mark there. */
+@media (max-width: 991px) {
+  #inner-wrapper:has(#pp-sidebar) #pp-sidebar-toggle { display: none !important; }
+  #inner-wrapper > .clear.pp-topbar .pp-topbar-left #logo {
+    width: auto !important; min-width: 0 !important; max-width: none !important;
+    flex: 0 1 auto !important; overflow: visible !important; padding-right: 2px !important;
+  }
+  #inner-wrapper > .clear.pp-topbar .pp-topbar-left #logo a {
+    width: auto !important; max-width: none !important; overflow: visible !important;
+  }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-search {
+    flex: 1 1 auto !important; flex-basis: 0 !important; width: auto !important; min-width: 0 !important;
+  }
+}
+@media (max-width: 480px) {
+  .pp-topbar-left #logo a span:not(.pp-mark) { display: none !important; }
+}
+
+/* v2.2.6c — top bar single-row override.
+   Root cause of the two-row top bar in the user's photos: the theme
+   bundle (plazapanel-bundle.css, which embeds plazapanel-header.css
+   0.9.9) AND the standalone plazapanel-header.css both have a
+   "Phones" rule @media (max-width:767px) that forces
+     #inner-wrapper > .clear:has(> #headerbar) > .left { flex:1 1 100%; width:100% }
+     #headerbar { flex:1 1 100%; width:100% !important }
+     #searchform.pp-header-search { flex:1 1 100%; order:3; width:100% }
+   i.e. row 1 = hamburger / << / logo, row 2 = avatar / logout / search.
+   The hybrid stylesheet loads after both, so these matching-selector
+   overrides win. One row on mobile: left group shrink-to-content,
+   headerbar flexes, search flexes with order 0, actions never wrap.
+   Logout stays visible and reachable at all widths. */
+@media (max-width: 991px) {
+  #inner-wrapper > .clear:has(> #headerbar) {
+    flex-wrap: nowrap !important; gap: 8px !important;
+    padding: 8px 12px !important; min-height: 0 !important;
+  }
+  #inner-wrapper > .clear:has(> #headerbar) > .left {
+    flex: 0 0 auto !important; width: auto !important; min-width: 0 !important;
+  }
+  #inner-wrapper > .clear:has(> #headerbar) #headerbar {
+    flex: 1 1 auto !important; width: auto !important; min-width: 0 !important;
+  }
+  #inner-wrapper > .clear:has(> #headerbar) .pp-header-actions {
+    flex-wrap: nowrap !important; width: auto !important;
+    justify-content: flex-end !important; gap: 8px !important;
+  }
+  #inner-wrapper > .clear:has(> #headerbar) .pp-header-account {
+    flex: 0 0 auto !important;
+  }
+  #inner-wrapper > .clear:has(> #headerbar) #searchform.pp-header-search {
+    flex: 1 1 auto !important; flex-basis: 0 !important; order: 0 !important;
+    width: auto !important; min-width: 0 !important; max-width: none !important;
+  }
+}
+
+/* v2.2.7 — Loading indicator ("the roller") fix, Dec 5.
+ * Stock #ajaxloader (ispconfig.css) is a 325x150px absolutely-positioned
+ * white box placed by JS at #content.offset() + 150px: off-centre, it
+ * overflows a 390px phone (and widens the mobile layout viewport to
+ * 546px while visible) and does not follow the scroll position. The JS
+ * override in hybrid.js v2.2.7 no longer sets inline left/top; this rule
+ * centres the box on the viewport instead. The !important flags are the
+ * safety net: if stock ispconfig.js ever shows the loader before the
+ * override is installed, its inline left/top still lose to this rule.
+ * Compact card (32px spinner + "Loading..." label), pointer-events:none
+ * so it can never block a tap while it is visible. */
+#ajaxloader {
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: auto !important;
+  min-width: 148px !important;
+  max-width: calc(100vw - 48px) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 56px 24px 16px !important;
+  background: #ffffff url('../images/ajax-loader.gif') no-repeat center 16px !important;
+  background-size: 32px 32px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18) !important;
+  color: #475569 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+  z-index: 2000 !important;
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+ * PlazaPanel 2.2.9 — Polish pass: sparse pages, one heading scale,
+ * visible section labels, tighter vertical rhythm. Dec 6, 2026.
+ *
+ * Audit (real Chrome, rendered-template fixtures, desktop 1280 + 390px):
+ * - login-as dialog: white card 960x400 (min-height floor) around ~160px of
+ *   content -> 205px empty below the buttons (197px at 390px), plus 4 <br>
+ *   (~72px) of blank space above the text. Same class of problem on
+ *   delete-confirm pages (client-del: 175px empty at 1280px).
+ * - p.fieldset-legend section bars ("Tools", list name) are invisible on
+ *   every list page: stock ispconfig.css hides them (display:none) and the
+ *   bundle styles them as blue bars but never un-hides them.
+ * - Dashboard quick-link titles break mid-word ("Subdomai/ns"):
+ *   overflow-wrap:anywhere on a 73px-wide title.
+ * - Monitor <legend> renders as a 21px second title with a full-width
+ *   rule, the same visual weight as the 24px page h1.
+ * - h3 confirm questions render at 24px, identical to the page h1.
+ *
+ * Theme layer only: no PHP, no stock behaviour change. The sparse-card
+ * treatment is applied by plazapanel-hybrid.js (adds .pp-sparse); the
+ * dense pages are excluded by the JS (they contain .panel/table).
+ * ========================================================================== */
+
+/* ---- 1. The white content card: no 400px floor. Sparse pages shrink to
+ * their content instead of stretching into a vast empty card. Dense pages
+ * (lists, forms, dashboard) are taller than the old floor anyway. */
+#pageContent { min-height: 0 !important; }
+
+/* ---- 2. One heading scale inside #pageContent. ---- */
+#pageContent .page-header {
+  margin: 0 0 16px !important;
+  padding: 0 0 12px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+#pageContent .page-header h1 {
+  margin: 0 !important;
+  font-size: 24px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  color: #17243a !important;
+}
+#pageContent h2 {
+  margin: 16px 0 12px !important;
+  font-size: 20px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  color: #17243a !important;
+}
+#pageContent h3 {
+  margin: 0 0 10px !important;
+  font-size: 18px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  color: #17243a !important;
+}
+/* List-page description directly under the header. */
+#pageContent .page-header + p { margin-bottom: 12px !important; color: #475569; }
+/* <legend> section labels (e.g. Monitor "Refresh Interval"): a section
+ * label, not a second page title. */
+#pageContent legend {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin: 0 0 12px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid #e8edf3 !important;
+}
+
+/* ---- 3. Section labels: restore p.fieldset-legend. Stock ispconfig.css
+ * sets display:none; the bundle already styles these as blue section bars
+ * but never un-hides them, so list pages lost their "Tools" / list-name
+ * bars. Empty legends (some templates render an empty one) stay hidden. */
+#pageContent p.fieldset-legend {
+  display: block !important;
+  margin: 16px 0 12px !important;
+  padding: 9px 12px !important;
+  background: #eaf1fb !important;
+  border-left: 3px solid #2563eb !important;
+  border-radius: 6px !important;
+  color: #1e3a5f !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+#pageContent p.fieldset-legend:empty { display: none !important; }
+/* First legend has no gap above it. */
+#pageContent .page-header + p.fieldset-legend,
+#pageContent .page-header + p + p.fieldset-legend { margin-top: 0 !important; }
+
+/* ---- 4. Sparse confirm/notice pages. JS adds .pp-sparse only when the
+ * page has no table/panel/tabs/modules/canvas and little content
+ * (Help -> Version, login-as, simple confirms and notices).
+ * Dec 10, 2026: full content width, aligned with list and form pages,
+ * and only as tall as its content. The earlier 640px centred card
+ * floated narrow in a wide content area, and stock spacer paragraphs
+ * (stripped by the JS) made it tall around one line of text. */
+#pageContent.pp-sparse {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-height: 0 !important;
+  padding: 18px !important;
+  box-sizing: border-box;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+}
+#pageContent.pp-sparse > :first-child { margin-top: 0 !important; }
+#pageContent.pp-sparse > :last-child { margin-bottom: 0 !important; }
+/* help/version.php centres its one line inline; other pages read from
+ * the left, so this one does too. */
+#pageContent.pp-sparse .frmTextHead {
+  text-align: left !important;
+  margin: 0 !important;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ppal-heading);
+}
+#pageContent.pp-sparse .wf_actions,
+#pageContent.pp-sparse > .clear { margin-top: 18px !important; }
+#pageContent.pp-sparse .btn { min-height: 40px; }
+
+/* ---- 5. Dashboard card titles must not break mid-word. "Subdomains"
+ * (one word, ~78px at 13px bold) broke as "Subdomai/ns" in the 74px-wide
+ * quick-link title (anchor padding 10px/side); 13px + normal wrapping +
+ * 6px side padding gives it 82px, so it fits on one line. */
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > .pp-quick-title {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  font-size: 13px !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a {
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+#pageContent ul.modules > li .title {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* ---- 6. Tighter vertical rhythm on forms. */
+#pageContent .form-group { margin-bottom: 12px !important; }
+
+@media (max-width: 991px) {
+  #pageContent .page-header h1 { font-size: 21px !important; }
+  #pageContent.pp-sparse { padding: 16px !important; }
+}
+
+/* ==========================================================================
+ * PlazaPanel 2.2.10 — "Harbour teal" colour scheme + single-row top bar
+ * at mid-size widths. Dec 6, 2026.
+ *
+ * COLOUR — the old colours were slate-navy (#0f172a/#1e293b) with a royal
+ * blue accent (#2563eb) and a stock-ISPConfig red "P" mark (#cc151c).
+ * The new scheme is deep teal + warm amber, so PlazaPanel reads as its
+ * own product at a glance and shares nothing with stock ISPConfig's
+ * red/blue:
+ *   sidebar/ink   var(--ppal-sidebar-start) (deep teal-black) -> var(--ppal-sidebar-end) (deep teal)
+ *   hover         var(--ppal-mid) (teal-800)      section text var(--ppal-accent-pale) (teal-200)
+ *   primary       var(--ppal-primary) (teal-700)      bright accent var(--ppal-accent) (teal-600)
+ *   primary hover var(--ppal-primary-hover) (teal-800)      light tile var(--ppal-tile) (teal-100)
+ *   pale wash     var(--ppal-tint-bg) (teal-50)       chevron var(--ppal-accent-bright) (teal-400)
+ *   focus/light   var(--ppal-accent-soft) (teal-300)      brand mark var(--ppal-brand) (amber-600)
+ *   content bg    var(--ppal-bg)                 headings ink var(--ppal-heading)
+ * Contrast (white text): var(--ppal-primary) 5.0:1, var(--ppal-primary-hover) 6.5:1 — AA for normal
+ * text. var(--ppal-accent) (3.9:1) is used only for large text (strip values),
+ * icons and decorative borders, never for small body text. The amber
+ * mark is a large bold glyph (3.5:1, large-text threshold 3:1).
+ * Success/warning/danger keep their semantic colours (green/amber/red).
+ *
+ * Mechanism: the bundle + overrides stylesheets drive their primary
+ * buttons, links and focus rings from :root tokens (--pp-primary,
+ * --pp-primary-dark/hover, --pp-navy, --pp-background, --pp-sidebar,
+ * --pp-accent). The hybrid stylesheet loads last, so redefining those
+ * tokens here recolors every var-based element theme-wide, including
+ * the login page. The hybrid's own hardcoded hex rules are overridden
+ * below with matching selectors.
+ *
+ * TOP BAR — root cause of the 189px bar at 1024/1280px (measured in
+ * real Chrome, 9-item admin nav): plazapanel-header.css sets
+ *   #inner-wrapper > .clear:has(> #headerbar) { flex-wrap: wrap; ... }
+ * and the hybrid never overrode flex-wrap, so at >=992px the bar's
+ * three children (logo group / nav slot / headerbar) wrapped into
+ * three rows (44px + 54px + 50px + gaps = 189px). The nav itself was
+ * already a single row. Fix: flex-wrap:nowrap + min-height:0 on the
+ * bar, min-height:0 on the desktop nav container (compact-nav.css
+ * forces 54px there while the pills are 36px), and a JS "More"
+ * overflow menu (hybrid.js v2.2.10) that moves overflowing module
+ * links into a dropdown — the only approach that fits a 9-item menu
+ * in 784px (1024px viewport) without clipping anything. Mid-width
+ * compression (<=1400px: search 160px, username hidden, logout
+ * icon-only; <=1100px: logo mark only) maximises the visible modules.
+ * ========================================================================== */
+
+/* ---- 1. Harbour variables (hybrid loads last, so these win) ---- */
+:root {
+  --pp-hybrid-navy: var(--ppal-sidebar-start);
+  --pp-hybrid-navy-2: var(--ppal-sidebar-end);
+  --pp-hybrid-navy-3: var(--ppal-mid);
+  --pp-hybrid-accent: var(--ppal-primary);
+  --pp-hybrid-bg: var(--ppal-bg);
+  --pp-primary: var(--ppal-primary);
+  --pp-primary-dark: var(--ppal-primary-hover);
+  --pp-primary-hover: var(--ppal-primary-hover);
+  --pp-navy: var(--ppal-heading);
+  --pp-background: var(--ppal-bg);
+  --pp-text: var(--ppal-sidebar-mid);
+  --pp-sidebar: var(--ppal-sidebar-end);
+  --pp-sidebar-hover: var(--ppal-mid);
+  --pp-accent: var(--ppal-accent);
+}
+
+/* ---- 2. Sidebar: deep teal gradient, teal section headers ---- */
+#pp-sidebar {
+  background: linear-gradient(180deg, var(--ppal-sidebar-start) 0%, var(--ppal-sidebar-end) 100%) !important;
+}
+.pp-sidebar-brand .pp-mark {
+  background: var(--ppal-brand) !important;
+}
+.pp-sidebar-brand .pp-word-panel { color: var(--ppal-accent-soft) !important; }
+#pp-sidebar #sidebar header {
+  background: var(--ppal-mid) !important; color: var(--ppal-accent-pale) !important;
+  border: 1px solid var(--ppal-mid2) !important; border-left: 3px solid var(--ppal-accent-bright) !important;
+}
+#pp-sidebar #sidebar header a { color: var(--ppal-accent-pale) !important; }
+#pp-sidebar #sidebar #sub-navigation li a:hover { background: var(--ppal-mid2) !important; }
+#pp-sidebar #sidebar .pp-news-toggle {
+  background: var(--ppal-mid) !important; color: var(--ppal-accent-pale) !important;
+  border: 1px solid var(--ppal-mid2) !important;
+}
+#pp-sidebar #sidebar .pp-news-toggle:hover { background: var(--ppal-mid2) !important; color: #fff !important; }
+#pp-sidebar .pp-modules-toggle {
+  background: var(--ppal-mid) !important; color: var(--ppal-accent-pale) !important;
+  border: 1px solid var(--ppal-mid2) !important;
+}
+#pp-sidebar .pp-modules-toggle:hover { background: var(--ppal-mid2) !important; color: #fff !important; }
+body.pp-menu-open #pp-mobile-overlay {
+  background: rgb(var(--ppal-sidebar-start-rgb) / .5) !important;
+}
+#pp-mobile-overlay {
+  background: rgb(var(--ppal-sidebar-start-rgb) / .5) !important;
+}
+
+/* ---- 3. Top bar: logo, toggles, nav pills ---- */
+.pp-topbar-left #logo a { color: var(--ppal-heading) !important; }
+.pp-topbar-left #logo .pp-mark {
+  background: var(--ppal-brand) !important;
+}
+.pp-topbar-left #logo .pp-word-panel { color: var(--ppal-accent) !important; }
+#pp-sidebar-toggle:hover { background: var(--ppal-tint-bg) !important; color: var(--ppal-primary) !important; }
+#pp-topnav-desktop-slot #main-navigation > a:hover:not(.active) {
+  background: var(--ppal-tint-bg) !important; color: var(--ppal-primary) !important;
+}
+#inner-wrapper > .clear:has(> #headerbar) {
+  box-shadow: 0 2px 8px rgb(var(--ppal-sidebar-start-rgb) / .04) !important;
+}
+
+/* ---- 4. Headings + section labels ---- */
+#pageContent h1, #pageContent h2 { color: var(--ppal-heading) !important; }
+#pageContent .page-header h1 { color: var(--ppal-heading) !important; }
+#pageContent h2 { color: var(--ppal-heading) !important; }
+#pageContent h3 { color: var(--ppal-heading) !important; }
+#pageContent p.fieldset-legend {
+  background: var(--ppal-tint-bg) !important;
+  border-left: 3px solid var(--ppal-accent) !important;
+  color: var(--ppal-mid) !important;
+}
+
+/* ---- 5. Dashboard: section heads, cards, strip, server info ---- */
+#pageContent .pp-dash-section-head {
+  background: var(--ppal-sidebar-end) !important;
+}
+#pageContent .pp-dash-section-head:hover {
+  background: var(--ppal-mid) !important;
+}
+#pageContent .pp-dash-section-head:focus-visible {
+  outline: 3px solid var(--ppal-accent-soft) !important;
+}
+#pageContent .pp-dash-head-icon {
+  color: var(--ppal-accent-soft) !important;
+}
+#pageContent .pp-dash-section {
+  box-shadow: 0 3px 12px rgb(var(--ppal-sidebar-start-rgb) / .035) !important;
+}
+#pageContent ul.modules > li:not(.pp-quick) .icon,
+#pageContent ul.modules > li:not(.pp-quick) [class^="icon-"],
+#pageContent ul.modules > li:not(.pp-quick) [class*=" icon-"] {
+  background: var(--ppal-tile) !important;
+  color: var(--ppal-primary) !important;
+}
+#pageContent ul.modules > li:not(.pp-quick) .title {
+  color: var(--ppal-heading) !important;
+}
+#pageContent ul.modules > li:not(.pp-quick):hover {
+  border-color: var(--ppal-accent-pale) !important;
+  box-shadow: 0 8px 20px rgb(var(--ppal-accent-rgb) / .12) !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > span.fa {
+  background: var(--ppal-tile) !important;
+  color: var(--ppal-primary) !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > .pp-quick-title {
+  color: var(--ppal-heading) !important;
+}
+#pageContent ul.modules.pp-dash-grid > li.pp-quick:hover {
+  border-color: var(--ppal-accent-pale) !important;
+  box-shadow: 0 8px 20px rgb(var(--ppal-accent-rgb) / .12) !important;
+}
+#pageContent .pp-strip-value {
+  color: var(--ppal-primary) !important;
+}
+#pageContent .pp-strip-icon {
+  background: var(--ppal-tile) !important;
+  color: var(--ppal-primary) !important;
+}
+#pageContent a.pp-strip-card:hover {
+  border-color: var(--ppal-accent-pale) !important;
+  box-shadow: 0 8px 20px rgb(var(--ppal-accent-rgb) / .12) !important;
+}
+#pageContent .pp-serverinfo-head {
+  background: var(--ppal-sidebar-end) !important;
+}
+#pageContent .pp-serverinfo-head:hover { background: var(--ppal-mid) !important; }
+#pageContent .pp-serverinfo-head:focus-visible {
+  outline: 3px solid var(--ppal-accent-soft) !important;
+}
+#pageContent .pp-serverinfo-head-icon {
+  color: var(--ppal-accent-soft) !important;
+}
+#pageContent .pp-serverinfo-fill {
+  background: var(--ppal-accent) !important;
+}
+
+/* ---- 6. Primary buttons + focus rings (belt & braces on top of the
+ * :root token redefinition: the bundle hardcodes #2563eb in one
+ * #pageContent .btn-primary rule, and both focus-ring rules hardcode
+ * the blue rgba. These overrides make the result independent of the
+ * var chain. Danger buttons keep their semantic red. ---- */
+#pageContent .btn-primary,
+#pageContent .formbutton-success,
+#pageContent .btn-success {
+  background: var(--ppal-primary) !important;
+  border-color: var(--ppal-primary) !important;
+}
+#pageContent .btn-primary:hover,
+#pageContent .btn-primary:focus,
+#pageContent .formbutton-success:hover,
+#pageContent .formbutton-success:focus,
+#pageContent .btn-success:hover,
+#pageContent .btn-success:focus {
+  background: var(--ppal-primary-hover) !important;
+  border-color: var(--ppal-primary-hover) !important;
+}
+.btn-primary {
+  background: var(--ppal-primary) !important;
+  border-color: var(--ppal-primary) !important;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--ppal-primary-hover) !important;
+  border-color: var(--ppal-primary-hover) !important;
+}
+.form-control:focus {
+  box-shadow: 0 0 0 3px rgb(var(--ppal-accent-rgb) / .14) !important;
+}
+#pageContent .form-control:focus,
+#pageContent input:focus,
+#pageContent select:focus,
+#pageContent textarea:focus {
+  box-shadow: 0 0 0 3px rgb(var(--ppal-accent-rgb) / .14) !important;
+}
+
+/* ---- 7. Loading indicator shadow ---- */
+#ajaxloader {
+  box-shadow: 0 10px 30px rgb(var(--ppal-sidebar-start-rgb) / 0.18) !important;
+}
+
+/* ---- 8. Resource strip values at narrow desktop widths (992-1199px)
+ * Pre-existing clip, visible in the v2.2.9 before-shots at 1024px:
+ * the 4 strip cards are ~170px wide there, the value is
+ * white-space:nowrap, so "3.9G / 576G" runs under the icon tile.
+ * v2.2.6 allowed wrapping at <=991px; extend the same treatment to
+ * 1199px so the value wraps instead of clipping. ---- */
+@media (min-width: 992px) and (max-width: 1199px) {
+  #pageContent .pp-strip-value {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+/* ==========================================================================
+ * 2.2.10 — Top bar: single row at every desktop width.
+ * --------------------------------------------------------------------------
+ * Root cause (measured, real Chrome): plazapanel-header.css sets
+ * flex-wrap:wrap on #inner-wrapper > .clear:has(> #headerbar) and the
+ * hybrid never overrode it, so the three top-bar children wrapped into
+ * three rows at 1024/1280px (189px tall). The nav itself was one row.
+ * Also: compact-nav.css forces min-height:54px on #topnav-container
+ * while the pills are 36px, and header.css forces min-height:74px on
+ * the bar itself — both floors are removed here so the bar is one slim
+ * row (~56px). The "More" overflow menu (hybrid.js v2.2.10) moves
+ * overflowing module links into a dropdown; the slot keeps
+ * overflow-x:auto as a backstop if JS fails.
+ * ========================================================================== */
+@media (min-width: 992px) {
+  #inner-wrapper > .clear.pp-topbar {
+    flex-wrap: nowrap !important;
+    min-height: 0 !important;
+  }
+  /* The sticky top-bar rule (header.css) sets padding 8px 24px
+     !important and wins over the hybrid's 6px 16px on specificity
+     (its :has(#headerbar) counts an extra ID). This selector adds
+     .pp-topbar to outrank it, so the bar's edges line up with the
+     content below (the v2.2.3 intent, which never actually applied). */
+  #inner-wrapper > .clear:has(> #headerbar).pp-topbar {
+    padding: 6px 16px !important;
+  }
+  /* Slim nav container: pills are 36px, not 54px. Desktop slot only —
+     the drawer copy keeps its own padding/min-height. */
+  #pp-topnav-desktop-slot #topnav-container {
+    min-height: 0 !important;
+  }
+  /* Constrain the nav to the slot: horizontal-nav.css sets
+     width:max-content on #main-navigation, so the nav sized to its
+     content (905px) and never reported overflow — the slot scrolled
+     instead and the "More" measurement never fired. width:100% makes
+     the nav a normal constrained flex row (scoped to the desktop
+     slot; the drawer copy is untouched). */
+  #pp-topnav-desktop-slot #main-navigation {
+    width: 100% !important;
+  }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-actions {
+    flex-wrap: nowrap !important;
+  }
+  /* The header actions must not shrink: before this, the 905px nav
+     squeezed the search input to ~27px at 1024px. The nav (via the
+     "More" menu) is the flexible part now; the actions keep their
+     size and the search stays usable. */
+  /* #headerbar is display:flex, and its box measured 12px taller than
+     its only child (the actions row) at every width — a flex-container
+     quirk of the element itself (not a strut: line-height/font-size 0
+     made no difference; display:block removed exactly the 12px).
+     As a flex *item* of the top bar it still sizes by content, so
+     block layout here is safe and the bar drops to ~52px. The
+     account link loses its 6px padding (avatar 38px, actions 40px)
+     for the same reason. Desktop only; mobile keeps display:flex. */
+  #inner-wrapper > .clear.pp-topbar #headerbar {
+    flex-shrink: 0 !important;
+    display: block !important;
+  }
+  #inner-wrapper > .clear.pp-topbar #headerbar .pp-header-account {
+    padding: 0 !important;
+  }
+
+  /* Mid-width compression: shrink the right-hand group first so more
+     module pills stay visible before the "More" menu takes over. */
+  @media (max-width: 1400px) {
+    #searchform.pp-header-search { flex-basis: 160px !important; width: 160px !important; }
+    .pp-header-username { display: none !important; }
+    #logout-button.pp-header-logout span:last-child { display: none !important; }
+    #logout-button.pp-header-logout {
+      padding-left: 12px !important; padding-right: 12px !important;
+    }
+  }
+  /* Narrow desktop: the P mark alone is the logo (same treatment as
+     phones <=480px). Frees ~110px for the menu at 1024px. */
+  @media (max-width: 1100px) {
+    .pp-topbar-left #logo a span:not(.pp-mark) { display: none !important; }
+  }
+}
+
+/* ---- "More" overflow menu (built by hybrid.js v2.2.10) ----
+   The wrapper is the last flex child of #main-navigation in the
+   desktop slot. The dropdown itself is appended to <body> and
+   position:fixed (placed by JS from the button's rect), so no
+   ancestor overflow can clip it. ISPConfig binds data-capp /
+   data-load-content clicks at document level, so links moved into
+   the menu keep working exactly as they do in the bar. */
+#pp-topnav-desktop-slot #main-navigation > .pp-more-wrap {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#pp-topnav-desktop-slot #main-navigation > .pp-more-wrap.pp-more-hidden {
+  display: none !important;
+}
+#pp-topnav-desktop-slot #main-navigation > .pp-more-wrap > .pp-more-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #334155 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+#pp-topnav-desktop-slot #main-navigation > .pp-more-wrap > .pp-more-btn:hover {
+  background: var(--ppal-tint-bg) !important; color: var(--ppal-primary) !important;
+}
+#pp-topnav-desktop-slot #main-navigation > .pp-more-wrap > .pp-more-btn[aria-expanded="true"] {
+  background: var(--ppal-tint-bg) !important; color: var(--ppal-primary) !important;
+}
+#pp-topnav-desktop-slot #main-navigation > .pp-more-wrap > .pp-more-btn .pp-more-chevron {
+  font-size: 10px !important;
+  transition: transform .18s ease;
+}
+#pp-topnav-desktop-slot #main-navigation > .pp-more-wrap > .pp-more-btn[aria-expanded="true"] .pp-more-chevron {
+  transform: rotate(180deg);
+}
+.pp-more-menu {
+  position: fixed !important;
+  z-index: 1050 !important;
+  min-width: 210px !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: min(70vh, 480px) !important;
+  overflow-y: auto !important;
+  padding: 6px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 32px rgb(var(--ppal-sidebar-start-rgb) / .16) !important;
+}
+.pp-more-menu[hidden] { display: none !important; }
+.pp-more-menu > a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 9px 12px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: #334155 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+}
+.pp-more-menu > a > div {
+  display: flex !important; align-items: center !important; gap: 8px !important;
+  padding: 0 !important; margin: 0 !important;
+}
+.pp-more-menu > a .icon,
+.pp-more-menu > a i {
+  width: 18px !important; height: 18px !important;
+  font-size: 16px !important; line-height: 18px !important;
+  text-align: center !important; flex-shrink: 0;
+}
+.pp-more-menu > a .title {
+  font-size: 13px !important; line-height: 1.3 !important; padding: 0 !important;
+}
+.pp-more-menu > a:hover { background: var(--ppal-tint-bg) !important; color: var(--ppal-primary) !important; }
+.pp-more-menu > a.active { background: var(--ppal-primary) !important; color: #fff !important; }
+/* The drawer shows the full module list; the More control never appears
+   there (JS restores the links and removes the wrapper on mobile, and
+   this hides it even if JS has not run yet). */
+@media (max-width: 991px) {
+  .pp-more-wrap { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pp-topnav-desktop-slot #main-navigation > .pp-more-wrap > .pp-more-btn .pp-more-chevron { transition: none !important; }
+}
+
+/* ==========================================================================
+   Larger dashboard icons (shipped sizing)
+   46px module icons and 16px labels on the dashboard, kept after
+   visual review of the release-candidate screenshots: the cards
+   stay balanced at desktop and narrow widths, with no clipping.
+   ========================================================================== */
+#pageContent ul.modules > li .icon,
+#pageContent ul.modules > li [class*="icon-"] { font-size: 46px !important; }
+#pageContent ul.modules > li .title { font-size: 16px !important; }
+#pageContent ul.modules > li { min-height: 180px !important; }
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > span.fa { width: 52px !important; height: 52px !important; font-size: 24px !important; }
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a { font-size: 15px !important; }
+#pageContent ul.modules.pp-dash-grid > li.pp-quick > a > .pp-quick-title { font-size: 15px !important; }
+
+/* ==========================================================================
+   Collapsed sidebar icon rail (Dec 9)
+   --------------------------------------------------------------------------
+   The old collapsed rules only zeroed the font size of a text-only
+   sidenav, leaving blank rows, empty header boxes and Latest News
+   squeezed into vertical letters. Hybrid.js now decorates every real
+   submenu link and group heading with a local Font Awesome icon after
+   each nav fill. The same icon then leads the title in the expanded
+   sidebar and the full-text mobile drawer, and stands alone in the
+   desktop rail. Harbour variables drive every colour, so the theme
+   re-skin both modes too.
+   ========================================================================== */
+:root { --pp-hybrid-sidebar-w-collapsed: 64px; }
+#pp-sidebar .pp-rail-icon { display: none !important; }
+
+/* Expanded sidebar + full-text drawer (Dec 10): icon before title.
+   One fixed 20px icon column, so titles line up and long labels wrap
+   in their own column instead of pushing the icons out of line. The
+   collapsed rules below are scoped to the collapsed body, so the
+   64px rail keeps exactly one centred icon and no text. */
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar .pp-rail-icon {
+  display: block !important;
+  width: 20px !important;
+  flex: 0 0 20px !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+  color: var(--ppal-accent-soft) !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li > a {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li > a > div {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li[data-pp-rail-label]:not(.pp-rail-control) {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li > a:hover .pp-rail-icon {
+  color: var(--ppal-accent-pale) !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li.active > a .pp-rail-icon,
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li > a.active .pp-rail-icon {
+  color: #fff !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar a:focus-visible,
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar button:focus-visible {
+  outline: 3px solid var(--ppal-accent-soft) !important;
+  outline-offset: 2px !important;
+}
+/* Group headings: their group icon in the same column. */
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar header.pp-rail-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar header.pp-rail-group > a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar header.pp-rail-group .pp-rail-icon {
+  font-size: 14px !important;
+  color: var(--ppal-accent-bright) !important;
+}
+/* Latest News: newspaper, title, chevron kept at the right edge. */
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar .pp-news-toggle {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar .pp-news-toggle .pp-rail-icon {
+  font-size: 14px !important;
+  color: var(--ppal-accent-bright) !important;
+}
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar .pp-news-toggle .pp-news-chevron {
+  margin-left: auto !important;
+}
+/* Monitor server dropdown: the Server to Monitor heading already
+   carries its icon, so the real dropdown keeps the full width here.
+   Its server icon returns alone in the collapsed rail. */
+body:not(.pp-sidebar-collapsed) #pp-sidebar #sidebar li.pp-rail-control > .pp-rail-icon {
+  display: none !important;
+}
+.pp-rail-tooltip {
+  position: fixed !important;
+  z-index: 1060 !important;
+  max-width: 260px !important;
+  padding: 7px 11px !important;
+  border: 1px solid var(--ppal-mid2) !important;
+  border-radius: 8px !important;
+  background: var(--ppal-sidebar-end) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgb(var(--ppal-sidebar-start-rgb) / .28) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+.pp-rail-tooltip[hidden] { display: none !important; }
+
+@media (min-width: 992px) {
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar {
+    padding: 10px 8px 20px !important;
+    overflow-x: hidden !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar .pp-rail-icon {
+    display: block !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    text-align: center !important;
+  }
+  /* Group heading: quiet divider with its muted icon, no text crumbs
+     and no empty box. A linked heading keeps its link. */
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar header.pp-rail-group {
+    display: block !important;
+    margin: 14px 4px 6px !important;
+    padding: 10px 0 4px !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255,255,255,.14) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--ppal-accent-pale) !important;
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar header.pp-rail-group:first-child {
+    margin-top: 2px !important;
+    border-top: 0 !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar header.pp-rail-group a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 28px !important;
+    color: var(--ppal-accent-pale) !important;
+    font-size: 0 !important;
+    text-decoration: none !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar header.pp-rail-group .pp-rail-icon {
+    font-size: 15px !important;
+    opacity: .72 !important;
+  }
+  /* One centred 44px target per submenu item. */
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li {
+    margin: 3px 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    list-style: none !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li.pp-rail-empty {
+    display: none !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: #dbe5f2 !important;
+    font-size: 0 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li > a > div {
+    display: none !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li > a:hover {
+    background: var(--ppal-mid2) !important;
+    color: #fff !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li.active > a,
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation:not(.pp-news-list) > li > a.active {
+    background: var(--ppal-primary) !important;
+    color: #fff !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar a:focus-visible,
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar button:focus-visible {
+    outline: 3px solid var(--ppal-accent-soft) !important;
+    outline-offset: 2px !important;
+  }
+  /* Latest News: newspaper only. The list returns, expanded by
+     default, as soon as the sidebar expands. */
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar .pp-news-list {
+    display: none !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar .pp-news-toggle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 4px auto !important;
+    padding: 0 !important;
+    border: 1px solid var(--ppal-mid2) !important;
+    border-radius: 10px !important;
+    background: var(--ppal-mid) !important;
+    color: var(--ppal-accent-pale) !important;
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar .pp-news-toggle > span:not(.pp-rail-icon) {
+    display: none !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar .pp-news-toggle:hover {
+    background: var(--ppal-mid2) !important;
+    color: #fff !important;
+  }
+
+  /* Form controls in the sidenav (Monitor server dropdown): icon
+     only in the rail, real control back when expanded. */
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar ul#sub-navigation > li.pp-rail-control {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 3px auto !important;
+    border-radius: 10px !important;
+    color: #dbe5f2 !important;
+    cursor: pointer !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar li.pp-rail-control > div {
+    display: none !important;
+  }
+  body.pp-sidebar-collapsed #pp-sidebar #sidebar li.pp-rail-control:hover {
+    background: var(--ppal-mid2) !important;
+    color: #fff !important;
+  }
+}
+
+/* ==========================================================================
+   Donate buttons + resource-strip clipping
+   --------------------------------------------------------------------------
+   Voluntary support is a compact Donate button in the top bar and
+   one in the sidebar (plazapanel-support.js); nothing is placed in
+   the main body area. Harbour colours only; ISPConfig's own donation notice is untouched.
+
+   Strip clipping, seen at 1366px with the sidebar open: six cards of
+   about 163px, a 44px icon tile, and a nowrap value, so "139G / 687G"
+   ran under the tile, "100 kB used by websites" spilled out of its
+   card, and labels ellipsised to "SUBDOMA...". Earlier wrapping
+   fixes stopped at 1199px viewport, but the squeeze depends on the
+   content width, not the viewport. Cards now get a wider floor,
+   labels and values wrap at every width, and the limit stays in one
+   piece on its own line when it must. Module-card icon and label
+   sizes are not changed here.
+   ========================================================================== */
+
+#pageContent .pp-resource-strip {
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)) !important;
+}
+#pageContent .pp-strip-card {
+  min-width: 0 !important;
+  padding: 12px !important;
+  gap: 8px !important;
+}
+#pageContent .pp-strip-body { min-width: 0 !important; flex: 1 1 auto !important; }
+#pageContent .pp-strip-label {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.3 !important;
+}
+#pageContent .pp-strip-value {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+#pageContent .pp-strip-limit { white-space: nowrap !important; }
+#pageContent .pp-strip-icon {
+  width: 38px !important;
+  height: 38px !important;
+  font-size: 17px !important;
+}
+@media (max-width: 991px) {
+  #pageContent .pp-resource-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+.pp-donate-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex: 0 0 auto !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+.pp-donate-btn .pp-donate-icon { font-size: 14px !important; }
+.pp-donate-top {
+  height: 34px !important;
+  padding: 0 14px !important;
+  background: var(--ppal-tint-bg, #f0fdfa) !important;
+  border: 1px solid var(--ppal-accent-pale, #bfe3da) !important;
+  color: var(--ppal-primary, #0f766e) !important;
+}
+.pp-donate-top:hover, .pp-donate-top:focus-visible {
+  background: var(--ppal-primary, #0f766e) !important;
+  color: #fff !important;
+}
+.pp-donate-sidebar-wrap { padding: 12px 12px 4px !important; flex: 0 0 auto !important; }
+.pp-donate-sidebar {
+  display: flex !important;
+  justify-content: center !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  background: rgb(255 255 255 / .08) !important;
+  border: 1px solid var(--ppal-accent-soft, #5eead4) !important;
+  color: #fff !important;
+}
+.pp-donate-sidebar:hover, .pp-donate-sidebar:focus-visible {
+  background: var(--ppal-primary, #0f766e) !important;
+  color: #fff !important;
+}
+/* The button takes its room from the search field, never from the
+   account or logout controls. */
+@media (min-width: 992px) {
+  body.pp-donate-shown #searchform.pp-header-search { flex-basis: 200px !important; width: 200px !important; }
+}
+@media (min-width: 992px) and (max-width: 1400px) {
+  body.pp-donate-shown #searchform.pp-header-search { flex-basis: 140px !important; width: 140px !important; }
+}
+/* Collapsed rail: heart alone, centred; the title attribute is the
+   tooltip and the aria-label keeps the full name. */
+@media (min-width: 992px) {
+  body.pp-sidebar-collapsed .pp-donate-sidebar-wrap { padding: 10px 8px 2px !important; }
+  body.pp-sidebar-collapsed .pp-donate-sidebar {
+    width: 44px !important; height: 44px !important; margin: 0 auto !important;
+    padding: 0 !important; border-radius: 10px !important;
+  }
+  body.pp-sidebar-collapsed .pp-donate-sidebar .pp-donate-label { display: none !important; }
+  body.pp-sidebar-collapsed .pp-donate-sidebar .pp-donate-icon { font-size: 18px !important; }
+}
+/* Narrow top bar: the search input sized at 100% plus its button
+   used to run under the account avatar. The group is a real flex
+   row now, the input takes only what is left, and the Donate
+   button is its heart icon alone so logout stays reachable. */
+@media (max-width: 991px) {
+  #searchform.pp-header-search .input-group { display: flex !important; width: 100% !important; }
+  /* The search plugin wraps the input in .gs-container, so that
+     wrapper is the flex item that must be allowed to shrink. */
+  #searchform.pp-header-search .gs-container {
+    flex: 1 1 0 !important; min-width: 0 !important;
+  }
+  #searchform.pp-header-search input {
+    flex: 1 1 0 !important; width: 100% !important; min-width: 0 !important;
+  }
+  #searchform.pp-header-search .input-group-btn {
+    flex: 0 0 auto !important; width: auto !important; position: static !important;
+  }
+}
+@media (max-width: 767px) {
+  .pp-donate-top { width: 40px !important; height: 40px !important; padding: 0 !important; justify-content: center !important; }
+  .pp-donate-top .pp-donate-label { display: none !important; }
+  .pp-donate-top .pp-donate-icon { font-size: 16px !important; }
+}

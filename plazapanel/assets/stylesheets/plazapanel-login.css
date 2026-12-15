@@ -1,0 +1,349 @@
+/*
+ * PlazaPanel 2.3.0
+ * Harbour teal login page — dark teal card on a deep teal page.
+ * Colours: sidebar var(--ppal-sidebar-start) -> var(--ppal-sidebar-end), primary var(--ppal-primary), hover var(--ppal-primary-hover),
+ * accent var(--ppal-accent), icon tiles var(--ppal-tile), brand amber var(--ppal-brand),
+ * headings var(--ppal-heading), content bg var(--ppal-bg).
+ */
+
+html,
+body.pp-login-simple {
+    min-height: 100%;
+}
+
+body.pp-login-simple {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: system-ui, -apple-system,
+        "Segoe UI", sans-serif;
+    color: #e6edf3;
+    background:
+        radial-gradient(900px 480px at 50% -10%, rgb(var(--ppal-accent-rgb) / .28), rgb(var(--ppal-accent-rgb) / 0) 65%),
+        linear-gradient(160deg, var(--ppal-sidebar-start) 0%, var(--ppal-sidebar-end) 58%, var(--ppal-deep) 100%);
+    background-attachment: fixed;
+}
+
+.pp-login-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 28px 16px;
+}
+
+.pp-login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 38px 36px;
+    background: linear-gradient(180deg, var(--ppal-card) 0%, var(--ppal-sidebar-end) 100%);
+    border: 1px solid rgb(var(--ppal-accent-pale-rgb) / .16);
+    border-radius: 18px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, .45),
+        0 3px 12px rgba(0, 0, 0, .25);
+}
+
+/* Wordmark */
+.pp-login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.pp-login-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: var(--ppal-brand);
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgb(var(--ppal-brand-rgb) / .45);
+}
+
+.pp-login-name {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #f8fafc;
+}
+
+.pp-login-name strong {
+    color: var(--ppal-brand-bright);
+}
+
+/* Heading */
+.pp-login-heading {
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.pp-login-heading h1 {
+    margin: 0 0 8px;
+    color: #f8fafc;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.pp-login-heading p {
+    margin: 0;
+    color: rgb(var(--ppal-tile-rgb) / .72);
+    font-size: 14px;
+}
+
+/* Authentication form */
+.pp-login-fields {
+    width: 100%;
+}
+
+.pp-login-fields form {
+    width: 100%;
+}
+
+.pp-login-fields label {
+    display: block;
+    margin-bottom: 7px;
+    color: rgb(var(--ppal-tile-rgb) / .85);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pp-login-fields .form-control {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    background: var(--ppal-sidebar-start);
+    border: 1px solid rgb(var(--ppal-accent-pale-rgb) / .22);
+    border-radius: 9px;
+    color: #f1f5f9;
+    box-shadow: none;
+}
+
+.pp-login-fields .form-control::placeholder {
+    color: rgba(226, 232, 240, .45);
+}
+
+.pp-login-fields .form-control:focus {
+    background: var(--ppal-sidebar-start);
+    border-color: var(--ppal-accent);
+    color: #f1f5f9;
+    box-shadow: 0 0 0 3px rgb(var(--ppal-accent-rgb) / .35);
+}
+
+/* Keep browser autofill dark so saved credentials stay readable */
+.pp-login-fields .form-control:-webkit-autofill,
+.pp-login-fields .form-control:-webkit-autofill:hover,
+.pp-login-fields .form-control:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--ppal-sidebar-start) inset;
+    -webkit-text-fill-color: #f1f5f9;
+    caret-color: #f1f5f9;
+}
+
+.pp-login-fields .form-group {
+    margin-bottom: 19px;
+}
+
+/* Form actions: the rendered login form wraps Login + Password lost
+   in a .right div — stack them, full width, never side by side. */
+.pp-login-fields .right,
+.pp-login-fields .form-actions,
+.pp-login-fields .button-wrapper,
+.pp-login-fields .button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Primary sign-in action — teal */
+.pp-login-fields button[type="submit"],
+.pp-login-fields input[type="submit"],
+.pp-login-fields .btn-primary,
+.pp-login-fields .formbutton-success {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 8px 0 0;
+    padding: 11px 18px;
+    background: var(--ppal-accent);
+    border: 1px solid var(--ppal-accent);
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    float: none;
+    cursor: pointer;
+}
+
+.pp-login-fields button[type="submit"]:hover,
+.pp-login-fields input[type="submit"]:hover,
+.pp-login-fields .btn-primary:hover,
+.pp-login-fields .formbutton-success:hover {
+    background: var(--ppal-accent-hover);
+    border-color: var(--ppal-accent-hover);
+}
+
+.pp-login-fields button[type="submit"]:active,
+.pp-login-fields input[type="submit"]:active,
+.pp-login-fields .btn-primary:active,
+.pp-login-fields .formbutton-success:active {
+    background: var(--ppal-primary);
+    border-color: var(--ppal-primary);
+}
+
+/* Secondary action (Password lost) — ghost button on the dark card */
+.pp-login-fields button[type="button"],
+.pp-login-fields .btn-default,
+.pp-login-fields .formbutton-default {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 11px 18px;
+    background: transparent;
+    border: 1px solid rgb(var(--ppal-accent-pale-rgb) / .30);
+    border-radius: 9px;
+    color: var(--ppal-accent-pale);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    float: none;
+    cursor: pointer;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+.pp-login-fields button[type="button"]:hover,
+.pp-login-fields .btn-default:hover,
+.pp-login-fields .formbutton-default:hover {
+    background: rgb(var(--ppal-accent-rgb) / .14);
+    border-color: rgb(var(--ppal-accent-pale-rgb) / .50);
+    color: var(--ppal-tile);
+}
+
+/* The submit button must stay teal even though it also carries
+   .btn-default / .formbutton-default in the stock login form. */
+.pp-login-fields button[type="submit"].btn-default,
+.pp-login-fields button[type="submit"].formbutton-default,
+.pp-login-fields input[type="submit"].btn-default,
+.pp-login-fields input[type="submit"].formbutton-default {
+    background: var(--ppal-accent);
+    border-color: var(--ppal-accent);
+    color: #ffffff;
+}
+
+.pp-login-fields button[type="submit"].btn-default:hover,
+.pp-login-fields button[type="submit"].formbutton-default:hover,
+.pp-login-fields input[type="submit"].btn-default:hover,
+.pp-login-fields input[type="submit"].formbutton-default:hover {
+    background: var(--ppal-accent-hover);
+    border-color: var(--ppal-accent-hover);
+    color: #ffffff;
+}
+
+/* Login errors / notices on the dark card */
+.pp-login-fields .alert {
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.pp-login-fields .alert-danger {
+    background: rgba(239, 68, 68, .16);
+    border: 1px solid rgba(252, 165, 165, .35);
+    color: #fecaca;
+}
+
+.pp-login-fields .alert-warning {
+    background: rgb(var(--ppal-brand-rgb) / .16);
+    border: 1px solid rgba(253, 230, 138, .35);
+    color: #fde68a;
+}
+
+.pp-login-fields .alert-info,
+.pp-login-fields .alert-success {
+    background: rgb(var(--ppal-accent-rgb) / .16);
+    border: 1px solid rgb(var(--ppal-accent-pale-rgb) / .35);
+    color: var(--ppal-tile);
+}
+
+/* Links and optional text */
+.pp-login-fields a {
+    color: var(--ppal-accent-soft);
+    text-decoration: none;
+}
+
+.pp-login-fields a:hover {
+    text-decoration: underline;
+}
+
+/* Password recovery link, when rendered as a link rather than a button */
+.pp-login-fields a[href*="password"],
+.pp-login-fields a[href*="pw_lost"],
+.pp-login-fields a[href*="lost"] {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 14px 0 0 auto;
+    padding: 3px 0;
+    background: transparent;
+    border: 0;
+    color: var(--ppal-accent-soft);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    text-decoration: none;
+    float: none;
+}
+
+.pp-login-custom {
+    margin-top: 20px;
+    text-align: center;
+    color: rgb(var(--ppal-tile-rgb) / .70);
+}
+
+.pp-login-custom:empty {
+    display: none;
+}
+
+.pp-login-footer {
+    margin-top: 22px;
+    text-align: center;
+    color: rgb(var(--ppal-tile-rgb) / .55);
+    font-size: 12px;
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    .pp-login-wrapper {
+        padding: 18px 14px;
+    }
+
+    .pp-login-card {
+        padding: 30px 23px;
+        border-radius: 15px;
+    }
+
+    .pp-login-name {
+        font-size: 24px;
+    }
+
+    .pp-login-heading h1 {
+        font-size: 23px;
+    }
+}
+
+/* Accessibility */
+.pp-login-fields :focus-visible {
+    outline: 2px solid var(--ppal-accent-soft);
+    outline-offset: 2px;
+}
