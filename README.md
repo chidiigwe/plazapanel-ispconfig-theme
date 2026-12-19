@@ -1,6 +1,6 @@
 # PlazaPanel theme for ISPConfig
 
-Repository: `plazapanel-ispconfig-theme` · Version: 2.3.6 (`v2.3.6`)
+Repository: `plazapanel-ispconfig-theme` · Version: 2.3.7 (`v2.3.7`)
 
 PlazaPanel is an independent theme and plugin product. ISPConfig itself
 is not sold, bundled or endorsed here; a working ISPConfig installation
@@ -23,20 +23,32 @@ and are not in this repository.
 
 ## What it was tested on
 
-The combined PlazaPanel 2.3.6 release candidate, from which this theme
-was exported, was tested in isolated cells on Ubuntu 24.04 and 26.04,
-Apache, MariaDB, ISPConfig 3.3.3p3, single management server. This
-standalone free export also passed isolated install tests on 13 and
-15 December 2026: administrator and client logins and dashboards, the
-Donate script for the administrator only, referenced theme assets, and
-clean uninstall. The honest caveat is that the test cell was a
-disposable clone of an earlier ISPConfig 3.3.3p3 test cell, with the
-paid theme and services removed first, not a fresh ISPConfig
-installation. Testing was at HTTP form, session and asset level, not a
-browser visual test of every page. Debian, nginx, multi-server and
-other ISPConfig versions are untested.
+The combined PlazaPanel 2.3.7 release, from which this theme was
+exported, was tested in isolated cells on Ubuntu 24.04 and 26.04,
+Apache, MariaDB, ISPConfig 3.3.3p3 and ISPConfig 3.4.0, single
+management server. This standalone free export also passed isolated
+install tests: on ISPConfig 3.3.3p3 on 13 and 15 December 2026
+(administrator and client logins and dashboards, the Donate script
+for the administrator only, referenced theme assets, and clean
+uninstall), and on ISPConfig 3.4.0 on 18 December 2026, with the
+version stamp set for 3.4 as described under Install. The theme code
+is unchanged from 2.3.6; release 2.3.7 changes the version stamps
+and adds ISPConfig 3.4 compatibility. The honest caveat is that the
+test cells were disposable clones of earlier ISPConfig test cells,
+with the paid modules removed first for the standalone tests, not
+fresh ISPConfig installations. Testing was at HTTP form, session and
+asset level, not a browser visual test of every page. Debian, nginx,
+multi-server and other ISPConfig versions are untested.
 
 ## Install
+
+**ISPConfig 3.4 only:** the theme ships with the file
+`plazapanel/ispconfig_version` set to `3.3.3p3`. ISPConfig accepts
+a theme only when that stamp names the running ISPConfig series,
+so on ISPConfig 3.4 change the one line in that file to `3.4.0`
+before copying the theme in. On ISPConfig 3.3.3p3, leave it as it
+is. (The combined PlazaPanel installer sets the stamp
+automatically; a standalone theme copy cannot.)
 
 Back up first, then copy the theme in and choose it in the panel:
 
